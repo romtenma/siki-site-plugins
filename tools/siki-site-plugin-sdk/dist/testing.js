@@ -5,23 +5,30 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.createTestContext = createTestContext;
 exports.readManifest = readManifest;
+exports.runCreateThread = runCreateThread;
+exports.runReply = runReply;
 exports.runResolveUrl = runResolveUrl;
 exports.runThread = runThread;
 exports.runThreadList = runThreadList;
+exports.runVote = runVote;
 var _nodeFs = require("node:fs");
 var _nodePath = require("node:path");
 var _convert = require("./convert");
 var _errors = require("./errors");
 var _fetch = require("./fetch");
+var _post = require("./post");
 var _date = require("./date");
 var _manifest = require("./manifest");
 var _types = require("./types");
 // Test helpers for plugin authors: a ctx that answers from fixtures, and runners that
 // carry plugin results through the same checks and line conversion Siki applies.
 
+/** A route answers ctx.fetch and ctx.send; a key "POST https://…" answers only that method of ctx.send. */
+
 const roundTrip = v => v === undefined ? v : JSON.parse(JSON.stringify(v));
 function createTestContext(opts = {}) {
   const requests = [];
+  const sends = [];
   const logs = [];
   const data = roundTrip(opts.store ?? {});
   const routes = opts.routes ?? {};
@@ -38,6 +45,7 @@ function createTestContext(opts = {}) {
     },
     hostApiVersion: _types.SITE_PLUGIN_API_VERSION,
     requests,
+    sends,
     logs,
     storeData: () => roundTrip(data),
     log: {
@@ -67,27 +75,42 @@ function createTestContext(opts = {}) {
         url,
         init
       });
-      const route = routes[url];
-      const answer = typeof route === 'function' ? await route(url, init) : route;
-      if (answer === undefined) return {
-        status: 404,
+      return answer(routes[url], url, init);
+    },
+    async send(url, init) {
+      // Without domains any host passes, so a test can leave them out.
+      let host = '';
+      try {
+        host = new URL(url).hostname;
+      } catch {/* checkSendRequest reports it */}
+      (0, _fetch.checkSendRequest)(url, init, opts.domains ?? [host]);
+      sends.push({
         url,
-        headers: {},
-        text: ''
-      };
-      if (typeof answer === 'string') return {
-        status: 200,
-        url,
-        headers: {},
-        text: answer
-      };
-      return {
-        status: answer.status ?? 200,
-        url: answer.url ?? url,
-        headers: answer.headers ?? {},
-        text: answer.text ?? ''
-      };
+        init: roundTrip(init)
+      });
+      return answer(routes[`${init.method} ${url}`] ?? routes[url], url, init);
     }
+  };
+}
+async function answer(route, url, init) {
+  const a = typeof route === 'function' ? await route(url, init) : route;
+  if (a === undefined) return {
+    status: 404,
+    url,
+    headers: {},
+    text: ''
+  };
+  if (typeof a === 'string') return {
+    status: 200,
+    url,
+    headers: {},
+    text: a
+  };
+  return {
+    status: a.status ?? 200,
+    url: a.url ?? url,
+    headers: a.headers ?? {},
+    text: a.text ?? ''
   };
 }
 
@@ -127,5 +150,43 @@ async function runThread(plugin, ref, ctx, opts = {}) {
   return {
     page,
     ...(0, _convert.toDatText)(page)
+  };
+}
+const draftOf = d => ({
+  name: '',
+  mail: '',
+  message: '',
+  confirmed: false,
+  ...d
+});
+
+/**
+ * Runs post.reply and checks the result as Siki does. `domains` (for the URLs in the
+ * result) defaults to the reference's host; `warnings` lists what Siki would drop.
+ */
+async function runReply(plugin, ref, ctx, draft = {}, domains) {
+  if (!plugin.post?.reply) throw new Error('the plugin has no post.reply');
+  const value = await plugin.post.reply(ref, draftOf(draft), ctx);
+  return (0, _post.checkPostResult)(value, domains ?? [ref.host]);
+}
+
+/** Runs post.createThread and checks the result as Siki does. */
+async function runCreateThread(plugin, ref, ctx, draft = {}, domains) {
+  if (!plugin.post?.createThread) throw new Error('the plugin has no post.createThread');
+  const value = await plugin.post.createThread(ref, {
+    subject: '',
+    ...draftOf(draft)
+  }, ctx);
+  return (0, _post.checkPostResult)(value, domains ?? [ref.host]);
+}
+
+/** Runs post.vote; `count` is the number Siki would show after `shown`, or undefined. */
+async function runVote(plugin, ref, kind, ctx, shown = 0) {
+  if (!plugin.post?.vote) throw new Error('the plugin has no post.vote');
+  const warnings = [];
+  const count = (0, _post.checkVoteResult)(await plugin.post.vote(ref, kind, ctx), shown, warnings);
+  return {
+    count,
+    warnings
   };
 }

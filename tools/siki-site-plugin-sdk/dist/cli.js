@@ -12,6 +12,7 @@ var _nodeFs = require("node:fs");
 var _nodeModule = require("node:module");
 var _nodePath = require("node:path");
 var _manifest = require("./manifest");
+var _post = require("./post");
 var _registry = require("./registry");
 var _zip = require("./zip");
 // siki-site validate [dir]
@@ -57,6 +58,11 @@ function checkPlugin(dir) {
     if (missing.length) return {
       manifest,
       errors: [`main does not export: ${missing.join(', ')}`]
+    };
+    const postProblems = (0, _post.postHandlerProblems)(manifest.post, plugin);
+    if (postProblems.length) return {
+      manifest,
+      errors: postProblems
     };
   } catch (e) {
     return {
@@ -126,6 +132,8 @@ async function verifyRegistry(registry, fetchFn) {
         if (manifest.apiVersion !== v.apiVersion) throw new Error(`siki.apiVersion is ${manifest.apiVersion}`);
         const extra = manifest.domains.filter(d => !p.domains.includes(d));
         if (extra.length) throw new Error(`domains not listed in the registry: ${extra.join(', ')}`);
+        const unlisted = (0, _manifest.postSummary)(manifest.post).filter(k => !(p.post ?? []).includes(k));
+        if (unlisted.length) throw new Error(`writing not listed in the registry's post: ${unlisted.join(', ')}`);
         const main = manifest.main.replace(/\\/g, '/').replace(/^\.\//, '');
         if (!(0, _zip.readZipFile)(zip, main, 64 * 1024 * 1024)) throw new Error(`main file is missing: ${manifest.main}`);
       } catch (e) {
