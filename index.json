@@ -102,6 +102,23 @@
           "published": "2026-12-12"
         }
       ]
+    },
+    {
+      "id": "4chan",
+      "title": "4chan",
+      "description": "4chan の板とスレッドを閲覧する",
+      "domains": ["4chan.org", "4channel.org"],
+      "repository": "https://github.com/romtenma/siki-site-4chan",
+      "author": "romtenma",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-4chan/releases/download/v1.0.0/4chan-1.0.0.siki-site.zip",
+          "sha256": "c7a3b753433d5c13b75a0cb423afbcb7c11cadac1e617c8871ce0f776e9aa91b",
+          "published": "2026-12-12"
+        }
+      ]
     }
   ]
 }
