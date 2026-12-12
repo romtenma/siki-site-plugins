@@ -211,6 +211,29 @@
           "published": "2026-12-12"
         }
       ]
+    },
+    {
+      "id": "pinkdarker",
+      "title": "にじげんピンクダーク",
+      "description": "にじげんピンクダーク（PinkDark）のトピックを閲覧し、レスといいねを書き込む。書き込みにはサイトへのログインが必要",
+      "domains": [
+        "pinkdarker.com"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-pinkdarker",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "votes"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-pinkdarker/releases/download/v1.0.0/pinkdarker-1.0.0.siki-site.zip",
+          "sha256": "0f5d11578c7c85653af7e714654e5d25435ed7ced1be550942fcce9f3ace495c",
+          "published": "2026-12-12"
+        }
+      ]
     }
   ]
 }
