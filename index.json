@@ -171,6 +171,24 @@
           "published": "2026-12-12"
         }
       ]
+    },
+    {
+      "id": "occhannel",
+      "title": "おっちゃんねる",
+      "description": "おっちゃんねるのスレッドを閲覧し、レスとちょべりぐ・ちょべりばを書き込む",
+      "domains": ["occhan-nel.com"],
+      "repository": "https://github.com/romtenma/siki-site-occhannel",
+      "author": "romtenma",
+      "post": ["reply", "votes"],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-occhannel/releases/download/v1.0.0/occhannel-1.0.0.siki-site.zip",
+          "sha256": "12b0bbf5c01eced0fbd0194b3d18007f2f724a4f1737272bc46ed361e8a7ac4c",
+          "published": "2026-12-12"
+        }
+      ]
     }
   ]
 }

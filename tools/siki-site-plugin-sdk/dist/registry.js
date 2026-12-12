@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.REGISTRY_VERSION = exports.PLUGIN_ASSET_SUFFIX = void 0;
+exports.REGISTRY_VERSION = exports.POST_SUMMARY_KEYS = exports.PLUGIN_ASSET_SUFFIX = void 0;
 exports.compareSemver = compareSemver;
 exports.parseGitHubRepository = parseGitHubRepository;
 exports.parseRegistry = parseRegistry;
@@ -12,6 +12,8 @@ var _manifest = require("./manifest");
 // The registry index (index.json) that lists reviewed site plugins.
 // See docs/Site_Plugin_V1_Plan.md §8.1.
 
+/** What a registry entry may say a plugin writes (siki.post, summarized by postSummary). */
+const POST_SUMMARY_KEYS = exports.POST_SUMMARY_KEYS = ['reply', 'thread', 'votes'];
 const REGISTRY_VERSION = exports.REGISTRY_VERSION = 1;
 /** Name every release asset of a site plugin ends with. */
 const PLUGIN_ASSET_SUFFIX = exports.PLUGIN_ASSET_SUFFIX = '.siki-site.zip';
@@ -69,6 +71,9 @@ function checkPlugin(p, where, errors) {
   }
   if (!isHttps(p.repository) || !parseGitHubRepository(p.repository)) errors.push(`${name}: repository must be a GitHub repository URL`);
   if (!isText(p.author, 100)) errors.push(`${name}: author is required`);
+  if (p.post !== undefined && (!Array.isArray(p.post) || !p.post.length || p.post.some(k => !POST_SUMMARY_KEYS.includes(k)) || new Set(p.post).size !== p.post.length)) {
+    errors.push(`${name}: post must list "reply", "thread" and/or "votes"`);
+  }
   const versions = [];
   if (!Array.isArray(p.versions) || !p.versions.length) errors.push(`${name}: versions must not be empty`);else p.versions.forEach((v, i) => {
     const checked = checkVersion(v, `${name} versions[${i}]`, errors);
@@ -83,7 +88,10 @@ function checkPlugin(p, where, errors) {
     domains: [...p.domains],
     repository: p.repository,
     author: p.author.trim(),
-    versions
+    versions,
+    ...(p.post ? {
+      post: [...p.post]
+    } : {})
   };
 }
 

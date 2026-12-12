@@ -3,6 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
+exports.THREAD_COLUMNS = exports.SUBJECT_COLUMNS = void 0;
 exports.checkRef = checkRef;
 exports.escapeField = escapeField;
 exports.formatDateText = formatDateText;
@@ -33,6 +34,7 @@ function checkRef(ref, domains) {
   if (ref.type === 'thread') {
     if (!isSafeKey(ref.threadkey)) return `invalid threadkey ${JSON.stringify(ref.threadkey)}`;
     if (ref.res !== undefined && !(Number.isInteger(ref.res) && ref.res >= 1)) return `invalid res ${JSON.stringify(ref.res)}`;
+    if (ref.postId !== undefined && !isSafeKey(ref.postId)) return `invalid postId ${JSON.stringify(ref.postId)}`;
   }
 }
 
@@ -46,6 +48,26 @@ function escapeText(value) {
   return String(value ?? '').replace(/\r?\n|\r/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 const finiteOrEmpty = n => typeof n === 'number' && Number.isFinite(n) ? n : '';
+
+/**
+ * Columns of a subject line, in order; the adapter's dsv_board_header matches it.
+ * Siki copies the last four as they are and shows the names as text.
+ */
+const SUBJECT_COLUMNS = exports.SUBJECT_COLUMNS = ['threadkey', 'title_resnum', 'pubdate', 'speed', 'lastres_unix', 'location', 'publisher', 'boardname', 'thumb'];
+
+/** Plain text that Siki shows as text: no line breaks and no field delimiter. */
+function plainField(value) {
+  return typeof value === 'string' ? value.replace(/[\r\n]+/g, ' ').replace(/<>/g, '< >').trim() : '';
+}
+
+/** An absolute http(s) URL in its normalized form, else undefined. */
+function httpUrl(value) {
+  if (typeof value !== 'string') return;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+  } catch {}
+}
 function toSubjectText(rows) {
   const warnings = [];
   const lines = [];
@@ -58,7 +80,14 @@ function toSubjectText(rows) {
     if (typeof row.title !== 'string' || !row.title.trim()) return warnings.push(`row ${i}: empty title`);
     const resCount = Number.isInteger(row.resCount) && row.resCount >= 0 ? row.resCount : 0;
     const updated = typeof row.updatedAt === 'number' && Number.isFinite(row.updatedAt) ? Math.floor(row.updatedAt / 1000) : '';
-    lines.push([row.threadkey, `${escapeText(row.title.trim())} (${resCount})`, finiteOrEmpty(row.createdAt), finiteOrEmpty(row.speed), updated].join('<>'));
+    const url = httpUrl(row.url);
+    if (row.url !== undefined && !url) warnings.push(`row ${i}: url is not an http(s) URL`);
+    const thumbnail = httpUrl(row.thumbnail);
+    if (row.thumbnail !== undefined && !thumbnail) warnings.push(`row ${i}: thumbnail is not an http(s) URL`);
+    const fields = [row.threadkey, `${escapeText(row.title.trim())} (${resCount})`, finiteOrEmpty(row.createdAt), finiteOrEmpty(row.speed), updated, url ?? '', plainField(row.author), plainField(row.boardName), thumbnail ?? ''];
+    // Rows without the optional columns keep the five-column form.
+    while (fields.length > 5 && fields[fields.length - 1] === '') fields.pop();
+    lines.push(fields.join('<>'));
   });
   return {
     text: lines.join('\n'),
@@ -73,13 +102,28 @@ function formatDateText(ms) {
   const d = new Date(ms);
   return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}(${WEEKDAYS[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
-function datLine(post, title) {
+
+/**
+ * Columns of a dat line, in order; the adapter's dsv_thread_header matches it. The
+ * timestamp and seq columns are optional; Siki ignores an empty timestamp column.
+ */
+const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad'];
+const voteCount = n => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : undefined;
+function datLine(post, title, warnings) {
   const postedAt = typeof post.postedAt === 'number' && Number.isFinite(post.postedAt) ? post.postedAt : undefined;
   const date = post.dateText ?? (postedAt !== undefined ? formatDateText(postedAt) : '');
   const dateid = post.id && !post.deleted ? `${date} ID:${post.id}`.trim() : date;
   const fields = [post.num, escapeField(post.name), escapeField(post.mail), escapeField(dateid), escapeField(post.body), post.num === 1 ? escapeText(title ?? '') : ''];
-  // An empty timestamp column would parse as 0 and replace the time read from dateid.
-  if (postedAt !== undefined) fields.push(postedAt);
+  let postId;
+  if (post.postId !== undefined) {
+    if (isSafeKey(post.postId)) postId = post.postId;else warnings.push(`post ${post.num}: invalid postId ${JSON.stringify(post.postId)}`);
+  }
+  const up = voteCount(post.votes?.up),
+    down = voteCount(post.votes?.down);
+  const votes = up !== undefined || down !== undefined;
+  if (postedAt !== undefined || postId !== undefined || votes) fields.push(postedAt ?? '');
+  if (postId !== undefined || votes) fields.push(postId ?? '');
+  if (votes) fields.push(up ?? '', down ?? '');
   return fields.join('<>');
 }
 
@@ -113,7 +157,7 @@ function toDatText(page) {
   const lines = [];
   for (let n = first; n <= last; n++) {
     const post = byNum.get(n);
-    lines.push(post ? datLine(post, page.title) : '');
+    lines.push(post ? datLine(post, page.title, warnings) : '');
   }
   const prefix = first > 1 ? `%%IDX_OFFSET=${first - 1}%%` : '';
   return {
