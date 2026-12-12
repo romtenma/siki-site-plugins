@@ -1,0 +1,13 @@
+{
+  "name": "siki-site-plugin-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Built copy of the Siki site plugin SDK, used here for the siki-site registry checks",
+  "main": "dist/index.js",
+  "bin": {
+    "siki-site": "bin/siki-site.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

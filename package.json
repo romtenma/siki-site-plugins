@@ -1,0 +1,13 @@
+{
+  "name": "siki-site-plugins",
+  "private": true,
+  "description": "Registry of reviewed Siki site plugins",
+  "license": "MIT",
+  "scripts": {
+    "check": "siki-site registry index.json",
+    "verify": "siki-site registry index.json --verify"
+  },
+  "devDependencies": {
+    "siki-site-plugin-sdk": "file:./tools/siki-site-plugin-sdk"
+  }
+}
