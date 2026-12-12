@@ -255,6 +255,13 @@
           "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.0.0/bakusai-1.0.0.siki-site.zip",
           "sha256": "db60468474bcdb16ca561216e63bba367a7d43280bb37d111bee174fcac260d8",
           "published": "2026-12-12"
+        },
+        {
+          "version": "1.1.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.1.0/bakusai-1.1.0.siki-site.zip",
+          "sha256": "573fe0ea862d1abe624ab804beb3f3d1ca4d92df2602facd4ee9e0f6ca2c90f8",
+          "published": "2026-12-13"
         }
       ]
     }
