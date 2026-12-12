@@ -189,6 +189,28 @@
           "published": "2026-12-12"
         }
       ]
+    },
+    {
+      "id": "hostlove",
+      "title": "ホストラブ",
+      "description": "ホストラブの各地域版とホスラブニュースのスレッドを閲覧し、地域版のスレッドにレスを書き込む",
+      "domains": [
+        "hostlove.com"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-hostlove",
+      "author": "romtenma",
+      "post": [
+        "reply"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-hostlove/releases/download/v1.0.0/hostlove-1.0.0.siki-site.zip",
+          "sha256": "dcb9bdcaf5ee2755ac76536c715fa4d1711017681831e8b1f35dd8587b7503f7",
+          "published": "2026-12-12"
+        }
+      ]
     }
   ]
 }
