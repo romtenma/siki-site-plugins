@@ -234,6 +234,29 @@
           "published": "2026-12-12"
         }
       ]
+    },
+    {
+      "id": "bakusai",
+      "title": "爆サイ.com",
+      "description": "爆サイ.com の掲示板とスレッドを閲覧し、レスとスレッドを書き込む",
+      "domains": [
+        "bakusai.com"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-bakusai",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "thread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.0.0/bakusai-1.0.0.siki-site.zip",
+          "sha256": "db60468474bcdb16ca561216e63bba367a7d43280bb37d111bee174fcac260d8",
+          "published": "2026-12-12"
+        }
+      ]
     }
   ]
 }
