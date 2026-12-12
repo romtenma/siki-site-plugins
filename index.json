@@ -51,6 +51,57 @@
           "published": "2026-12-12"
         }
       ]
+    },
+    {
+      "id": "hacca",
+      "title": "薄荷飴",
+      "description": "5ch の BE ユーザーのスレ立て履歴（薄荷飴）をスレッド一覧として表示する",
+      "domains": ["ame.hacca.jp"],
+      "repository": "https://github.com/romtenma/siki-site-hacca",
+      "author": "romtenma",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-hacca/releases/download/v1.0.0/hacca-1.0.0.siki-site.zip",
+          "sha256": "d82e79f90afabbda1d31390b8cc5f4ad5faf18072b67a47b51ba728916ca4881",
+          "published": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "ff5ch",
+      "title": "5chスレタイ検索",
+      "description": "5chスレタイ検索（ff5ch）の検索結果をスレッド一覧として表示する",
+      "domains": ["ff5ch.syoboi.jp"],
+      "repository": "https://github.com/romtenma/siki-site-ff5ch",
+      "author": "romtenma",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-ff5ch/releases/download/v1.0.0/ff5ch-1.0.0.siki-site.zip",
+          "sha256": "0acd70de806ffebaa561706ef717be4322f25de4a60108dabec181973bf1bdc8",
+          "published": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "futakuro",
+      "title": "futakuro",
+      "description": "futakuro のふたば勢いランキングをスレッド一覧として表示する",
+      "domains": ["futapo.futakuro.com"],
+      "repository": "https://github.com/romtenma/siki-site-futakuro",
+      "author": "romtenma",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-futakuro/releases/download/v1.0.0/futakuro-1.0.0.siki-site.zip",
+          "sha256": "133732dfb583878d506b3b1bf3b2879b19c873fc26df4c1889865130ed44555e",
+          "published": "2026-12-12"
+        }
+      ]
     }
   ]
 }
