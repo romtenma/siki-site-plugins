@@ -91,24 +91,41 @@ function checkPostResult(value, domains) {
       };
     case 'browser':
       {
-        let ok = false;
-        try {
-          const u = new URL(r.url);
-          ok = u.protocol === 'https:' && (0, _fetch.onDomains)(u.hostname, domains);
-        } catch {/* reported below */}
-        if (ok) return {
-          result: {
-            status: 'browser',
-            url: r.url
-          },
-          warnings
+        const onSite = v => {
+          try {
+            const u = new URL(v);
+            return u.protocol === 'https:' && (0, _fetch.onDomains)(u.hostname, domains);
+          } catch {
+            return false;
+          }
         };
+        if (!onSite(r.url)) {
+          return {
+            result: {
+              status: 'error',
+              message: '書き込みを続けるページの URL が正しくありません'
+            },
+            warnings: [`browser URL must be https on the plugin's domains: ${JSON.stringify(r.url)}`]
+          };
+        }
+        const result = {
+          status: 'browser',
+          url: r.url
+        };
+        if (r.form !== undefined) {
+          const form = r.form;
+          if (form && typeof form === 'object' && !Array.isArray(form) && Object.values(form).every(v => typeof v === 'string')) {
+            result.form = {
+              ...form
+            };
+          } else warnings.push('browser form must be an object of strings');
+        }
+        if (r.done !== undefined) {
+          if (typeof r.done === 'string' && onSite(r.done)) result.done = r.done;else warnings.push(`browser done must be an https URL on the plugin's domains: ${JSON.stringify(r.done)}`);
+        }
         return {
-          result: {
-            status: 'error',
-            message: '書き込みを続けるページの URL が正しくありません'
-          },
-          warnings: [`browser URL must be https on the plugin's domains: ${JSON.stringify(r.url)}`]
+          result,
+          warnings
         };
       }
     default:
