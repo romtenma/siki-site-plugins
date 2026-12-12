@@ -7,6 +7,9 @@
   "bin": {
     "siki-site": "bin/siki-site.js"
   },
+  "dependencies": {
+    "tldts": "^7.0.0"
+  },
   "engines": {
     "node": ">=20"
   }
