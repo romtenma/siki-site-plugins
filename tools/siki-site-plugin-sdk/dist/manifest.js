@@ -5,8 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.VOTE_KINDS = exports.SEMVER_RE = exports.MAX_LOGINS = exports.ID_RE = exports.DOMAIN_RE = void 0;
 exports.checkApiVersion = checkApiVersion;
+exports.loginHostAllowed = loginHostAllowed;
 exports.postSummary = postSummary;
 exports.validateManifest = validateManifest;
+var _tldts = require("tldts");
 var _fetch = require("./fetch");
 const ID_RE = exports.ID_RE = /^[a-z0-9][a-z0-9_-]{1,39}$/;
 const DOMAIN_RE = exports.DOMAIN_RE = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/;
@@ -16,6 +18,21 @@ const isText = v => typeof v === 'string' && v.trim().length > 0;
 /** At most this many sign-in pages. */
 const MAX_LOGINS = exports.MAX_LOGINS = 4;
 const COOKIE_NAME_RE = /^[A-Za-z0-9!#$%&'*+.^_`|~-]{1,128}$/;
+
+/**
+ * Whether a sign-in page may be on `host`: one of the plugin's domains, or the same
+ * registrable domain as one of them (account.example.com for bbs.example.com). Private
+ * suffixes such as github.io count as public, so one github.io site cannot name another.
+ */
+function loginHostAllowed(host, domains) {
+  if ((0, _fetch.onDomains)(host, domains)) return true;
+  const site = (0, _tldts.getDomain)(host, {
+    allowPrivateDomains: true
+  });
+  return !!site && domains.some(d => (0, _tldts.getDomain)(d, {
+    allowPrivateDomains: true
+  }) === site);
+}
 const VOTE_KINDS = exports.VOTE_KINDS = ['up', 'down'];
 const POST_KEYS = ['reply', 'thread', 'votes', 'waitSeconds'];
 function validatePost(post, errors) {
@@ -77,7 +94,7 @@ function validateLogin(login, domains, errors) {
     try {
       url = new URL(l.url);
     } catch {/* reported below */}
-    if (!url || url.protocol !== 'https:' || !(0, _fetch.onDomains)(url.hostname, domains)) errors.push(`${at}.url must be an https URL on one of siki.domains`);
+    if (!url || url.protocol !== 'https:' || !loginHostAllowed(url.hostname, domains)) errors.push(`${at}.url must be an https URL on one of siki.domains or the same registrable domain`);
     if (l.cookie !== undefined && !(typeof l.cookie === 'string' && COOKIE_NAME_RE.test(l.cookie))) errors.push(`${at}.cookie must be a cookie name`);
     if (l.cookieValue !== undefined) {
       if (l.cookie === undefined) errors.push(`${at}.cookieValue needs cookie`);

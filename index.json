@@ -264,6 +264,28 @@
           "published": "2026-12-13"
         }
       ]
+    },
+    {
+      "id": "dic-nicovideo",
+      "title": "ニコニコ大百科",
+      "description": "ニコニコ大百科の記事の掲示板を閲覧し、レスを書き込む。書き込みにはニコニコへのログインが必要",
+      "domains": [
+        "dic.nicovideo.jp"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-dic-nicovideo",
+      "author": "romtenma",
+      "post": [
+        "reply"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-dic-nicovideo/releases/download/v1.0.0/dic-nicovideo-1.0.0.siki-site.zip",
+          "sha256": "a4b075d938a3bd6a4a042588709b91ab161290dade2870cb7ece64ea50316520",
+          "published": "2026-12-13"
+        }
+      ]
     }
   ]
 }
