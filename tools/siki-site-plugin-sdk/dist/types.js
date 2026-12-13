@@ -18,12 +18,26 @@ const SITE_PLUGIN_API_VERSION = exports.SITE_PLUGIN_API_VERSION = 1;
 
 /** What a plugin can write, declared in package.json as siki.post. */
 
+/** The images the post form accepts. Siki checks a file against these before posting. */
+
+/** An operation on a post, such as reporting it. */
+
+/** An attached file's content; plugins never see its path. */
+
 /** What the user wrote in the post form. */
 
 /**
  * count is the post's new count for that kind, when the site returns it; without it
  * Siki adds one to the count it shows.
  */
+
+/**
+ * What Siki tells the user after post.runAction: message (plain text) in a dialog, and
+ * reload re-reads the thread. Without a message Siki says the operation was done.
+ * Failures throw.
+ */
+
+/** A part of a multipart/form-data body. Names must be unique. */
 
 /** The context the post functions receive. */
 

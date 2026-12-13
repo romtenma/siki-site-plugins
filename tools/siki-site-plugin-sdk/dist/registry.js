@@ -13,7 +13,7 @@ var _manifest = require("./manifest");
 // See docs/Site_Plugin_V1_Plan.md §8.1.
 
 /** What a registry entry may say a plugin writes (siki.post, summarized by postSummary). */
-const POST_SUMMARY_KEYS = exports.POST_SUMMARY_KEYS = ['reply', 'thread', 'votes'];
+const POST_SUMMARY_KEYS = exports.POST_SUMMARY_KEYS = ['reply', 'thread', 'files', 'votes', 'actions'];
 const REGISTRY_VERSION = exports.REGISTRY_VERSION = 1;
 /** Name every release asset of a site plugin ends with. */
 const PLUGIN_ASSET_SUFFIX = exports.PLUGIN_ASSET_SUFFIX = '.siki-site.zip';
@@ -72,7 +72,7 @@ function checkPlugin(p, where, errors) {
   if (!isHttps(p.repository) || !parseGitHubRepository(p.repository)) errors.push(`${name}: repository must be a GitHub repository URL`);
   if (!isText(p.author, 100)) errors.push(`${name}: author is required`);
   if (p.post !== undefined && (!Array.isArray(p.post) || !p.post.length || p.post.some(k => !POST_SUMMARY_KEYS.includes(k)) || new Set(p.post).size !== p.post.length)) {
-    errors.push(`${name}: post must list "reply", "thread" and/or "votes"`);
+    errors.push(`${name}: post must list some of ${POST_SUMMARY_KEYS.join(', ')}`);
   }
   const versions = [];
   if (!Array.isArray(p.versions) || !p.versions.length) errors.push(`${name}: versions must not be empty`);else p.versions.forEach((v, i) => {
