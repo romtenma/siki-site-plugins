@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.VOTE_KINDS = exports.SEMVER_RE = exports.MAX_LOGINS = exports.ID_RE = exports.DOMAIN_RE = void 0;
+exports.VOTE_KINDS = exports.SEMVER_RE = exports.POST_FILE_TYPES = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_ACTIONS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
 exports.checkApiVersion = checkApiVersion;
 exports.loginHostAllowed = loginHostAllowed;
 exports.postSummary = postSummary;
@@ -34,7 +34,61 @@ function loginHostAllowed(host, domains) {
   }) === site);
 }
 const VOTE_KINDS = exports.VOTE_KINDS = ['up', 'down'];
-const POST_KEYS = ['reply', 'thread', 'votes', 'waitSeconds'];
+const POST_KEYS = ['reply', 'thread', 'votes', 'files', 'actions', 'waitSeconds'];
+/** The image types Siki can tell by their content, for siki.post.files. */
+const POST_FILE_TYPES = exports.POST_FILE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+/** Largest siki.post.files.maxBytes. */
+const MAX_POST_FILE_BYTES = exports.MAX_POST_FILE_BYTES = 100 * 1024 * 1024;
+const ACTION_ID_RE = exports.ACTION_ID_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
+/** At most this many siki.post.actions. */
+const MAX_ACTIONS = exports.MAX_ACTIONS = 8;
+function validateFiles(files, errors) {
+  if (!files || typeof files !== 'object' || Array.isArray(files)) {
+    errors.push('siki.post.files must be an object');
+    return undefined;
+  }
+  const f = files;
+  for (const k of Object.keys(f)) if (k !== 'types' && k !== 'maxBytes') errors.push(`siki.post.files.${k} is not supported`);
+  let ok = true;
+  if (!Array.isArray(f.types) || !f.types.length || f.types.some(t => !POST_FILE_TYPES.includes(t)) || new Set(f.types).size !== f.types.length) {
+    errors.push(`siki.post.files.types must list some of ${POST_FILE_TYPES.join(', ')}`);
+    ok = false;
+  }
+  if (!Number.isInteger(f.maxBytes) || f.maxBytes < 1 || f.maxBytes > MAX_POST_FILE_BYTES) {
+    errors.push(`siki.post.files.maxBytes must be an integer from 1 to ${MAX_POST_FILE_BYTES}`);
+    ok = false;
+  }
+  return ok ? {
+    types: [...f.types],
+    maxBytes: f.maxBytes
+  } : undefined;
+}
+
+// Siki fills ${…} in menu text from the post, so a plugin's text must not contain it.
+const menuText = (v, max) => isText(v) && v.length <= max && !v.includes('${');
+function validateActions(actions, errors) {
+  if (!Array.isArray(actions) || !actions.length || actions.length > MAX_ACTIONS) {
+    errors.push(`siki.post.actions must list 1 to ${MAX_ACTIONS} actions`);
+    return undefined;
+  }
+  const result = [];
+  const ids = new Set();
+  actions.forEach((a, i) => {
+    const at = `siki.post.actions[${i}]`;
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return void errors.push(`${at} must be an object`);
+    for (const k of Object.keys(a)) if (!['id', 'label', 'confirm'].includes(k)) errors.push(`${at}.${k} is not supported`);
+    if (typeof a.id !== 'string' || !ACTION_ID_RE.test(a.id)) errors.push(`${at}.id must match ${ACTION_ID_RE.source}`);else if (ids.has(a.id)) errors.push(`${at}.id "${a.id}" is listed twice`);else ids.add(a.id);
+    if (!menuText(a.label, 20)) errors.push(`${at}.label must be 1 to 20 characters without "\${"`);
+    if (a.confirm !== undefined && !menuText(a.confirm, 200)) errors.push(`${at}.confirm must be 1 to 200 characters without "\${"`);
+    const entry = {
+      id: String(a.id),
+      label: String(a.label ?? '').trim()
+    };
+    if (a.confirm !== undefined) entry.confirm = String(a.confirm).trim();
+    result.push(entry);
+  });
+  return result;
+}
 function validatePost(post, errors) {
   if (post === undefined) return undefined;
   if (!post || typeof post !== 'object' || Array.isArray(post)) {
@@ -53,10 +107,19 @@ function validatePost(post, errors) {
       errors.push('siki.post.votes must list "up" and/or "down"');
     } else result.votes = [...p.votes];
   }
+  if (p.files !== undefined) {
+    const files = validateFiles(p.files, errors);
+    if (files) result.files = files;
+    if (!p.reply && !p.thread) errors.push('siki.post.files needs reply or thread');
+  }
+  if (p.actions !== undefined) {
+    const actions = validateActions(p.actions, errors);
+    if (actions) result.actions = actions;
+  }
   if (p.waitSeconds !== undefined) {
     if (!Number.isInteger(p.waitSeconds) || p.waitSeconds < 0 || p.waitSeconds > 3600) errors.push('siki.post.waitSeconds must be an integer from 0 to 3600');else result.waitSeconds = p.waitSeconds;
   }
-  if (!result.reply && !result.thread && !result.votes) errors.push('siki.post must allow reply, thread or votes');
+  if (!result.reply && !result.thread && !result.votes && !result.actions) errors.push('siki.post must allow reply, thread, votes or actions');
   return result;
 }
 
@@ -77,7 +140,7 @@ function validateThread(thread, errors) {
 }
 function postSummary(post) {
   if (!post) return [];
-  return [post.reply && 'reply', post.thread && 'thread', post.votes && 'votes'].filter(k => !!k);
+  return [post.reply && 'reply', post.thread && 'thread', post.files && 'files', post.votes && 'votes', post.actions && 'actions'].filter(k => !!k);
 }
 function validateLogin(login, domains, errors) {
   if (login === undefined) return undefined;

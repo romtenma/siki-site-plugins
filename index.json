@@ -286,6 +286,31 @@
           "published": "2026-12-13"
         }
       ]
+    },
+    {
+      "id": "girlschannel",
+      "title": "ガールズちゃんねる",
+      "description": "ガールズちゃんねるのトピックを閲覧し、コメント（画像の添付も）、プラス・マイナスの評価、通報をする",
+      "domains": [
+        "girlschannel.net"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-girlschannel",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "files",
+        "votes",
+        "actions"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-girlschannel/releases/download/v1.0.0/girlschannel-1.0.0.siki-site.zip",
+          "sha256": "3c3ebb5f39989009f36a393c8cd4c4db3cb2d7e948ced2924786d3a78cb03e12",
+          "published": "2026-12-13"
+        }
+      ]
     }
   ]
 }
