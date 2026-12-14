@@ -335,6 +335,31 @@
           "published": "2026-12-14"
         }
       ]
+    },
+    {
+      "id": "animanch",
+      "title": "あにまん掲示板",
+      "description": "あにまん掲示板のスレッドを閲覧し、レス・スレッドの作成（画像の添付も）といいねの評価をする",
+      "domains": [
+        "bbs.animanch.com"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-animanch",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "thread",
+        "files",
+        "votes"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-animanch/releases/download/v1.0.0/animanch-1.0.0.siki-site.zip",
+          "sha256": "e163c4592f59e01f517100408d4a5126a554533d7978f5f46337aa0098ddec15",
+          "published": "2026-12-14"
+        }
+      ]
     }
   ]
 }
