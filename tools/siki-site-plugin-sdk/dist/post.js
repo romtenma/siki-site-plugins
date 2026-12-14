@@ -44,14 +44,14 @@ function checkPostResult(value, domains) {
           status: 'posted'
         };
         if (r.postId !== undefined) {
-          if (typeof r.postId === 'string' && (0, _convert.isSafeKey)(r.postId)) result.postId = r.postId;else warnings.push(`invalid postId ${JSON.stringify(r.postId)}`);
+          if (typeof r.postId === 'string' && (0, _convert.isSafePostId)(r.postId)) result.postId = r.postId;else warnings.push(`invalid postId ${JSON.stringify(r.postId)}`);
         }
         if (r.num !== undefined) {
           if (Number.isInteger(r.num) && r.num >= 1) result.num = r.num;else warnings.push(`invalid num ${JSON.stringify(r.num)}`);
         }
         if (r.thread !== undefined) {
           const t = r.thread;
-          if (t?.type === 'thread' && typeof t.host === 'string' && (0, _fetch.onDomains)(t.host, domains) && (0, _convert.isSafeKey)(String(t.board)) && (0, _convert.isSafeKey)(String(t.threadkey))) {
+          if (t?.type === 'thread' && typeof t.host === 'string' && (0, _fetch.onDomains)(t.host, domains) && (0, _convert.isSafeKey)(String(t.board)) && (0, _convert.isSafeThreadKey)(String(t.threadkey))) {
             result.thread = {
               type: 'thread',
               host: t.host,

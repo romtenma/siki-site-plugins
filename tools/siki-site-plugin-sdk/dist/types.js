@@ -47,4 +47,6 @@ const SITE_PLUGIN_API_VERSION = exports.SITE_PLUGIN_API_VERSION = 1;
  * ctx.fetch, as for built-in sites.
  */
 
+/** siki.thread.window: keep only the newest rows of a very long thread. */
+
 /** siki.thread: how the plugin reads threads. */
