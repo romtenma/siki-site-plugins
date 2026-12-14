@@ -34,7 +34,7 @@ function loginHostAllowed(host, domains) {
   }) === site);
 }
 const VOTE_KINDS = exports.VOTE_KINDS = ['up', 'down'];
-const POST_KEYS = ['reply', 'thread', 'votes', 'files', 'actions', 'waitSeconds'];
+const POST_KEYS = ['reply', 'thread', 'votes', 'files', 'deletePassword', 'actions', 'waitSeconds'];
 /** The image types Siki can tell by their content, for siki.post.files. */
 const POST_FILE_TYPES = exports.POST_FILE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 /** Largest siki.post.files.maxBytes. */
@@ -111,6 +111,12 @@ function validatePost(post, errors) {
     const files = validateFiles(p.files, errors);
     if (files) result.files = files;
     if (!p.reply && !p.thread) errors.push('siki.post.files needs reply or thread');
+  }
+  if (p.deletePassword !== undefined) {
+    if (typeof p.deletePassword !== 'boolean') errors.push('siki.post.deletePassword must be true or false');else {
+      result.deletePassword = p.deletePassword;
+      if (p.deletePassword && !p.reply && !p.thread) errors.push('siki.post.deletePassword needs reply or thread');
+    }
   }
   if (p.actions !== undefined) {
     const actions = validateActions(p.actions, errors);

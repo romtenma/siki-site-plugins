@@ -360,6 +360,30 @@
           "published": "2026-12-14"
         }
       ]
+    },
+    {
+      "id": "meiwasuisan",
+      "title": "明和水産",
+      "description": "明和水産のスレッドを閲覧し、レス・スレッドの作成（画像の添付と削除キーも）を行う",
+      "domains": [
+        "meiwasuisan.com"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-meiwasuisan",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "thread",
+        "files"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-meiwasuisan/releases/download/v1.0.0/meiwasuisan-1.0.0.siki-site.zip",
+          "sha256": "c3ca0cc6baf52e88dd7cb30d1158dd7d289c67ee5b70dc19623efa7624ced32c",
+          "published": "2026-12-14"
+        }
+      ]
     }
   ]
 }
