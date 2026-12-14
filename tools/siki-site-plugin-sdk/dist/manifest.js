@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.VOTE_KINDS = exports.SEMVER_RE = exports.POST_FILE_TYPES = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_ACTIONS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
+exports.VOTE_KINDS = exports.THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MAX_SIZE = exports.SEMVER_RE = exports.POST_FILE_TYPES = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_ACTIONS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
 exports.checkApiVersion = checkApiVersion;
 exports.loginHostAllowed = loginHostAllowed;
 exports.postSummary = postSummary;
@@ -124,7 +124,33 @@ function validatePost(post, errors) {
 }
 
 /** The writing a manifest declares, as the registry lists it. */
-const THREAD_KEYS = ['partial'];
+const THREAD_KEYS = ['partial', 'window'];
+const THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MIN_SIZE = 500;
+const THREAD_WINDOW_MAX_SIZE = exports.THREAD_WINDOW_MAX_SIZE = 20000;
+const THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_STEP = 100;
+function validateThreadWindow(win, errors) {
+  if (!win || typeof win !== 'object' || Array.isArray(win)) {
+    errors.push('siki.thread.window must be an object');
+    return undefined;
+  }
+  const w = win;
+  for (const k of Object.keys(w)) if (k !== 'size' && k !== 'step') errors.push(`siki.thread.window.${k} is not supported`);
+  let ok = true;
+  const sizeOk = Number.isInteger(w.size) && w.size >= THREAD_WINDOW_MIN_SIZE && w.size <= THREAD_WINDOW_MAX_SIZE;
+  if (!sizeOk) {
+    errors.push(`siki.thread.window.size must be an integer from ${THREAD_WINDOW_MIN_SIZE} to ${THREAD_WINDOW_MAX_SIZE}`);
+    ok = false;
+  }
+  const maxStep = sizeOk ? w.size : THREAD_WINDOW_MAX_SIZE;
+  if (!Number.isInteger(w.step) || w.step < THREAD_WINDOW_MIN_STEP || w.step > maxStep) {
+    errors.push(`siki.thread.window.step must be an integer from ${THREAD_WINDOW_MIN_STEP} to ${sizeOk ? 'size' : THREAD_WINDOW_MAX_SIZE}`);
+    ok = false;
+  }
+  return ok ? {
+    size: w.size,
+    step: w.step
+  } : undefined;
+}
 function validateThread(thread, errors) {
   if (thread === undefined) return undefined;
   if (!thread || typeof thread !== 'object' || Array.isArray(thread)) {
@@ -134,9 +160,18 @@ function validateThread(thread, errors) {
   const t = thread;
   for (const k of Object.keys(t)) if (!THREAD_KEYS.includes(k)) errors.push(`siki.thread.${k} is not supported`);
   if (t.partial !== undefined && typeof t.partial !== 'boolean') errors.push('siki.thread.partial must be true or false');
-  return t.partial ? {
+  let window;
+  if (t.window !== undefined) {
+    window = validateThreadWindow(t.window, errors);
+    if (!t.partial) errors.push('siki.thread.window needs partial: true');
+  }
+  if (!t.partial) return undefined;
+  return window ? {
+    partial: true,
+    window
+  } : {
     partial: true
-  } : undefined;
+  };
 }
 function postSummary(post) {
   if (!post) return [];
