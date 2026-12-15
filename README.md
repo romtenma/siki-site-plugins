@@ -38,8 +38,9 @@ Siki の設定画面（プラグイン › サイトプラグイン › 登録�
 | `domains` | 対応するドメイン。zip の `siki.domains` はすべてここに含まれている必要があります |
 | `repository` | GitHub のリポジトリの URL |
 | `author` | 作者名（GitHub のユーザー名） |
-| `post` | 書き込むプラグインだけ。書き込めること（`reply`：レス、`thread`：スレッドの作成、`votes`：評価）。zip の `siki.post` で宣言したものはすべてここに含まれている必要があります。Siki は一覧と導入の確認に「書き込み: レス、評価」のように表示します |
-| `versions` | 公開している版。Siki は、自分が対応する `apiVersion` の中で最も新しい版を導入します。古い版は消さずに残します |
+| `post` | 書き込むプラグインだけ。書き込めること（`reply`：レス、`createThread`：スレッドの作成、`files`：画像、`votes`：評価、`actions`：サイト独自の操作）。zip の `siki.post` で宣言したものはすべてここに含まれている必要があります。Siki は一覧と導入の確認に「書き込み: レス、評価」のように表示します |
+| `versions` | 公開している版。Siki は、自分が動かせる `apiVersion` と `apiLevel` の中で最も新しい版を導入します。古い版は消さずに残します |
+| `apiLevel` | 各版の zip の `siki.apiLevel`。1 なら省略できます。新しい Siki で足された機能を使う版は、その level を書きます |
 | `url` | Release に添付した `*.siki-site.zip` の URL（https） |
 | `sha256` | その zip の SHA-256 |
 
@@ -51,7 +52,7 @@ Siki の設定画面（プラグイン › サイトプラグイン › 登録�
 
 ## 審査で確認すること
 
-- `npm run verify` が通る（zip の SHA-256、`siki.id`、`version`、`apiVersion`、ドメイン、書き込めること（`post`）が一覧と一致する）。
+- `npm run verify` が通る（zip の SHA-256、`siki.id`、`version`、`apiVersion`、`apiLevel`、ドメイン、書き込めること（`post`）が一覧と一致する）。
 - zip の中身がリポジトリのソースからビルドしたものと一致する。
 - `ctx.fetch` で対応するサイト以外に通信しない。ファイル操作、子プロセスの起動、`eval` などをしない。
 - 書き込むプラグインは、README に書き込みの宛先と送る項目が書いてあり、コードの `ctx.send` がそのとおりである。利用者が操作したときにだけ書き込む。

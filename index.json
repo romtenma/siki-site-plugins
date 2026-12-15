@@ -246,22 +246,15 @@
       "author": "romtenma",
       "post": [
         "reply",
-        "thread"
+        "createThread"
       ],
       "versions": [
         {
-          "version": "1.0.0",
+          "version": "1.1.1",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.0.0/bakusai-1.0.0.siki-site.zip",
-          "sha256": "db60468474bcdb16ca561216e63bba367a7d43280bb37d111bee174fcac260d8",
-          "published": "2026-12-12"
-        },
-        {
-          "version": "1.1.0",
-          "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.1.0/bakusai-1.1.0.siki-site.zip",
-          "sha256": "573fe0ea862d1abe624ab804beb3f3d1ca4d92df2602facd4ee9e0f6ca2c90f8",
-          "published": "2026-12-13"
+          "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.1.1/bakusai-1.1.1.siki-site.zip",
+          "sha256": "a763026a35fdf5a39de443d0d295d9a281533667138c663ddd4f8afe70d33e0d",
+          "published": "2026-12-15"
         }
       ]
     },
@@ -347,17 +340,17 @@
       "author": "romtenma",
       "post": [
         "reply",
-        "thread",
+        "createThread",
         "files",
         "votes"
       ],
       "versions": [
         {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-animanch/releases/download/v1.0.0/animanch-1.0.0.siki-site.zip",
-          "sha256": "e163c4592f59e01f517100408d4a5126a554533d7978f5f46337aa0098ddec15",
-          "published": "2026-12-14"
+          "url": "https://github.com/romtenma/siki-site-animanch/releases/download/v1.0.1/animanch-1.0.1.siki-site.zip",
+          "sha256": "2650ab9d54f2a4dee4bb30106b176cb70f32618ec9fe5bf47420da4c2b44dc19",
+          "published": "2026-12-15"
         }
       ]
     },
@@ -372,16 +365,16 @@
       "author": "romtenma",
       "post": [
         "reply",
-        "thread",
+        "createThread",
         "files"
       ],
       "versions": [
         {
-          "version": "1.0.0",
+          "version": "1.0.1",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-meiwasuisan/releases/download/v1.0.0/meiwasuisan-1.0.0.siki-site.zip",
-          "sha256": "c3ca0cc6baf52e88dd7cb30d1158dd7d289c67ee5b70dc19623efa7624ced32c",
-          "published": "2026-12-14"
+          "url": "https://github.com/romtenma/siki-site-meiwasuisan/releases/download/v1.0.1/meiwasuisan-1.0.1.siki-site.zip",
+          "sha256": "a6f36855fed7bbfca5bf591db50baf05cd442e380edb6a90ad2045e6e5bc3953",
+          "published": "2026-12-15"
         }
       ]
     }
