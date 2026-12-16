@@ -399,6 +399,31 @@
           "published": "2026-12-16"
         }
       ]
+    },
+    {
+      "id": "shitaraba",
+      "title": "したらば掲示板",
+      "description": "したらば掲示板の板とスレッド、過去ログ倉庫を閲覧し、レスとスレッドを書き込む",
+      "domains": [
+        "jbbs.shitaraba.net",
+        "jbbs.shitaraba.com",
+        "jbbs.livedoor.jp"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-shitaraba",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-shitaraba/releases/download/v1.0.0/shitaraba-1.0.0.siki-site.zip",
+          "sha256": "6507c10be8389da915d8047e65fd9c4fccd51b412d45fe256d581bc206284b99",
+          "published": "2026-12-16"
+        }
+      ]
     }
   ]
 }
