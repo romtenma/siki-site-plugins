@@ -450,6 +450,29 @@
           "published": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "open2ch",
+      "title": "おーぷん２ちゃんねる",
+      "description": "おーぷん２ちゃんねるの板とスレッドを閲覧し、レス・スレッドの作成（お絵描き）をする",
+      "domains": [
+        "open2ch.net"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-open2ch",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-open2ch/releases/download/v1.0.0/open2ch-1.0.0.siki-site.zip",
+          "sha256": "2e32b2a20fe0de00c1d4038b0a5f70fbb833a5b3665f7010c169bb7b7c53397d",
+          "published": "2026-12-17"
+        }
+      ]
     }
   ]
 }
