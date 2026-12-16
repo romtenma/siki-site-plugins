@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.VOTE_KINDS = exports.THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MAX_SIZE = exports.SEMVER_RE = exports.SDK_HOST_API = exports.POST_FILE_TYPES = exports.MIN_DRAWING_SIZE = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_DRAWING_SIZE = exports.MAX_ACTIONS = exports.MANIFEST_KEY_LEVELS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
+exports.VOTE_KINDS = exports.THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MAX_SIZE = exports.THREAD_MARKUPS = exports.SEMVER_RE = exports.SDK_HOST_API = exports.POST_FILE_TYPES = exports.MIN_DRAWING_SIZE = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_DRAWING_SIZE = exports.MAX_ACTIONS = exports.MANIFEST_KEY_LEVELS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
 exports.checkApi = checkApi;
 exports.loginHostAllowed = loginHostAllowed;
 exports.postSummary = postSummary;
@@ -193,7 +193,9 @@ function validatePost(post, errors) {
 }
 
 /** The writing a manifest declares, as the registry lists it. */
-const THREAD_KEYS = ['partial', 'window', 'slip', 'numberAnchors', 'numberFrom'];
+const THREAD_KEYS = ['partial', 'window', 'slip', 'numberAnchors', 'numberFrom', 'markup'];
+/** The body markups siki.thread.markup may name. */
+const THREAD_MARKUPS = exports.THREAD_MARKUPS = ['discord'];
 const THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MIN_SIZE = 500;
 const THREAD_WINDOW_MAX_SIZE = exports.THREAD_WINDOW_MAX_SIZE = 20000;
 const THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_STEP = 100;
@@ -232,6 +234,7 @@ function validateThread(thread, errors) {
   if (t.slip !== undefined && typeof t.slip !== 'boolean') errors.push('siki.thread.slip must be true or false');
   if (t.numberAnchors !== undefined && typeof t.numberAnchors !== 'boolean') errors.push('siki.thread.numberAnchors must be true or false');
   if (t.numberFrom !== undefined && t.numberFrom !== 0 && t.numberFrom !== 1) errors.push('siki.thread.numberFrom must be 0 or 1');
+  if (t.markup !== undefined && !THREAD_MARKUPS.includes(t.markup)) errors.push(`siki.thread.markup must be one of ${THREAD_MARKUPS.map(m => `"${m}"`).join(', ')}`);
   let window;
   if (t.window !== undefined) {
     window = validateThreadWindow(t.window, errors);
@@ -245,6 +248,7 @@ function validateThread(thread, errors) {
   if (t.slip === true) result.slip = true;
   if (t.numberAnchors === false) result.numberAnchors = false;
   if (t.numberFrom === 0) result.numberFrom = 0;
+  if (t.markup === 'discord') result.markup = 'discord';
   return Object.keys(result).length ? result : undefined;
 }
 function postSummary(post) {

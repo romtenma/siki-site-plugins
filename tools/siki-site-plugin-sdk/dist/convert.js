@@ -129,10 +129,10 @@ function formatDateText(ms) {
  * Columns of a dat line, in order; the adapter's dsv_thread_header matches it. The
  * columns after title are optional; Siki ignores an empty timestamp column.
  */
-const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host', 'sub', 'del'];
+const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host', 'sub', 'del', 'lname', 'lvl'];
 
-/** host, sub and del: written only when one of them is set. */
-const THREAD_TAIL_COLUMNS = 3;
+/** host, sub, del, lname and lvl: written only when one of them is set. */
+const THREAD_TAIL_COLUMNS = 5;
 
 /**
  * The marker the adapter's anchor_seq reads: postAnchor marks become this, so ThreadBase
@@ -152,6 +152,21 @@ function isShownHost(host) {
   return typeof host === 'string' && /[.:]/.test(host);
 }
 const voteCount = n => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : undefined;
+
+/** Post.level as the lname and lvl columns; both empty when it is absent or unusable. */
+function levelColumns(post, warnings) {
+  const level = post.level;
+  if (level === undefined) return ['', ''];
+  const label = level && typeof level.label === 'string' ? escapeText(level.label).trim() : '';
+  if (!label) {
+    warnings.push(`post ${post.num}: level.label must be text`);
+    return ['', ''];
+  }
+  if (level.value === undefined) return [label, ''];
+  if (Number.isInteger(level.value) && level.value >= 0) return [label, level.value];
+  warnings.push(`post ${post.num}: level.value must be a whole number from 0`);
+  return [label, ''];
+}
 function datLine(post, title, warnings) {
   const postedAt = typeof post.postedAt === 'number' && Number.isFinite(post.postedAt) ? post.postedAt : undefined;
   const date = post.dateText ?? (postedAt !== undefined ? formatDateText(postedAt) : '');
@@ -169,8 +184,8 @@ function datLine(post, title, warnings) {
   if (votes) fields.push(up ?? '', down ?? '');
   const host = typeof post.host === 'string' ? escapeText(post.host).trim() : '';
   const subject = typeof post.subject === 'string' ? escapeText(post.subject).trim() : '';
-  const tail = [host, subject, post.isolated === true ? 'del' : ''];
-  while (tail.length && !tail[tail.length - 1]) tail.pop();
+  const tail = [host, subject, post.isolated === true ? 'del' : '', ...levelColumns(post, warnings)];
+  while (tail.length && tail[tail.length - 1] === '') tail.pop();
   if (tail.length) {
     while (fields.length < THREAD_COLUMNS.length - THREAD_TAIL_COLUMNS) fields.push('');
     fields.push(...tail);
