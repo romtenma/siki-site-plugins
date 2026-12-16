@@ -31,9 +31,19 @@ const SITE_PLUGIN_API_LEVEL = exports.SITE_PLUGIN_API_LEVEL = 1;
 
 /** What a plugin can write, declared in package.json as siki.post. */
 
-/** The images the post form accepts. Siki checks a file against these before posting. */
+/** siki.post.drawing: the canvas size, each 16 to 2000 pixels. */
+
+/**
+ * siki.post.quote. `reply` is the text the reply item puts in the form, with exactly one
+ * of {num} (the post's number as shown) or {postId} (Post.postId). `line` starts each
+ * quoted line. Both at most 20 characters, on one line.
+ */
+
+/** The files the post form accepts. Siki checks a file against these before posting. */
 
 /** An operation on a post, such as reporting it. */
+
+/** What the user gave for an action, as its SiteAction declares. */
 
 /** An attached file's content; plugins never see its path. */
 
