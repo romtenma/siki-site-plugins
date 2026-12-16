@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.VOTE_KINDS = exports.THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MAX_SIZE = exports.SEMVER_RE = exports.SDK_HOST_API = exports.POST_FILE_TYPES = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_ACTIONS = exports.MANIFEST_KEY_LEVELS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
+exports.VOTE_KINDS = exports.THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MAX_SIZE = exports.SEMVER_RE = exports.SDK_HOST_API = exports.POST_FILE_TYPES = exports.MIN_DRAWING_SIZE = exports.MAX_POST_FILE_BYTES = exports.MAX_LOGINS = exports.MAX_DRAWING_SIZE = exports.MAX_ACTIONS = exports.MANIFEST_KEY_LEVELS = exports.ID_RE = exports.DOMAIN_RE = exports.ACTION_ID_RE = void 0;
 exports.checkApi = checkApi;
 exports.loginHostAllowed = loginHostAllowed;
 exports.postSummary = postSummary;
@@ -37,9 +37,9 @@ function loginHostAllowed(host, domains) {
   }) === site);
 }
 const VOTE_KINDS = exports.VOTE_KINDS = ['up', 'down'];
-const POST_KEYS = ['reply', 'createThread', 'votes', 'files', 'deletePassword', 'actions', 'waitSeconds'];
-/** The image types Siki can tell by their content, for siki.post.files. */
-const POST_FILE_TYPES = exports.POST_FILE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+const POST_KEYS = ['reply', 'createThread', 'votes', 'files', 'deletePassword', 'actions', 'waitSeconds', 'drawing', 'quote'];
+/** The file types Siki can tell by their content, for siki.post.files. */
+const POST_FILE_TYPES = exports.POST_FILE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/webm', 'video/mp4'];
 /** Largest siki.post.files.maxBytes. */
 const MAX_POST_FILE_BYTES = exports.MAX_POST_FILE_BYTES = 100 * 1024 * 1024;
 const ACTION_ID_RE = exports.ACTION_ID_RE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
@@ -79,7 +79,7 @@ function validateActions(actions, errors) {
   actions.forEach((a, i) => {
     const at = `siki.post.actions[${i}]`;
     if (!a || typeof a !== 'object' || Array.isArray(a)) return void errors.push(`${at} must be an object`);
-    for (const k of Object.keys(a)) if (!['id', 'label', 'confirm'].includes(k)) errors.push(`${at}.${k} is not supported`);
+    for (const k of Object.keys(a)) if (!['id', 'label', 'confirm', 'deletePassword'].includes(k)) errors.push(`${at}.${k} is not supported`);
     if (typeof a.id !== 'string' || !ACTION_ID_RE.test(a.id)) errors.push(`${at}.id must match ${ACTION_ID_RE.source}`);else if (ids.has(a.id)) errors.push(`${at}.id "${a.id}" is listed twice`);else ids.add(a.id);
     if (!menuText(a.label, 20)) errors.push(`${at}.label must be 1 to 20 characters without "\${"`);
     if (a.confirm !== undefined && !menuText(a.confirm, 200)) errors.push(`${at}.confirm must be 1 to 200 characters without "\${"`);
@@ -88,9 +88,59 @@ function validateActions(actions, errors) {
       label: String(a.label ?? '').trim()
     };
     if (a.confirm !== undefined) entry.confirm = String(a.confirm).trim();
+    if (a.deletePassword !== undefined) {
+      if (typeof a.deletePassword !== 'boolean') errors.push(`${at}.deletePassword must be true or false`);else if (a.deletePassword) entry.deletePassword = true;
+    }
     result.push(entry);
   });
   return result;
+}
+const MIN_DRAWING_SIZE = exports.MIN_DRAWING_SIZE = 16;
+const MAX_DRAWING_SIZE = exports.MAX_DRAWING_SIZE = 2000;
+function validateDrawing(drawing, errors) {
+  if (!drawing || typeof drawing !== 'object' || Array.isArray(drawing)) {
+    errors.push('siki.post.drawing must be an object');
+    return undefined;
+  }
+  const d = drawing;
+  for (const k of Object.keys(d)) if (k !== 'width' && k !== 'height') errors.push(`siki.post.drawing.${k} is not supported`);
+  const size = v => Number.isInteger(v) && v >= MIN_DRAWING_SIZE && v <= MAX_DRAWING_SIZE;
+  if (!size(d.width) || !size(d.height)) {
+    errors.push(`siki.post.drawing.width and height must be integers from ${MIN_DRAWING_SIZE} to ${MAX_DRAWING_SIZE}`);
+    return undefined;
+  }
+  return {
+    width: d.width,
+    height: d.height
+  };
+}
+
+// One line, short, and nothing Siki would fill in (${…}).
+const quoteText = v => typeof v === 'string' && v.length >= 1 && v.length <= 20 && !/[\r\n]/.test(v) && !v.includes('${');
+function validateQuote(quote, errors) {
+  if (!quote || typeof quote !== 'object' || Array.isArray(quote)) {
+    errors.push('siki.post.quote must be an object');
+    return undefined;
+  }
+  const q = quote;
+  for (const k of Object.keys(q)) if (k !== 'reply' && k !== 'line') errors.push(`siki.post.quote.${k} is not supported`);
+  let ok = true;
+  const fields = typeof q.reply === 'string' ? (q.reply.match(/\{(num|postId)\}/g) ?? []).length : 0;
+  if (!quoteText(q.reply) || fields !== 1) {
+    errors.push('siki.post.quote.reply must be 1 to 20 characters on one line with one {num} or {postId}');
+    ok = false;
+  }
+  if (q.line !== undefined && !quoteText(q.line)) {
+    errors.push('siki.post.quote.line must be 1 to 20 characters on one line');
+    ok = false;
+  }
+  if (!ok) return undefined;
+  return q.line === undefined ? {
+    reply: q.reply
+  } : {
+    reply: q.reply,
+    line: q.line
+  };
 }
 function validatePost(post, errors) {
   if (post === undefined) return undefined;
@@ -125,6 +175,16 @@ function validatePost(post, errors) {
     const actions = validateActions(p.actions, errors);
     if (actions) result.actions = actions;
   }
+  if (p.drawing !== undefined) {
+    const drawing = validateDrawing(p.drawing, errors);
+    if (drawing) result.drawing = drawing;
+    if (!p.reply && !p.createThread) errors.push('siki.post.drawing needs reply or createThread');
+  }
+  if (p.quote !== undefined) {
+    const quote = validateQuote(p.quote, errors);
+    if (quote) result.quote = quote;
+    if (!p.reply && !p.createThread) errors.push('siki.post.quote needs reply or createThread');
+  }
   if (p.waitSeconds !== undefined) {
     if (!Number.isInteger(p.waitSeconds) || p.waitSeconds < 0 || p.waitSeconds > 3600) errors.push('siki.post.waitSeconds must be an integer from 0 to 3600');else result.waitSeconds = p.waitSeconds;
   }
@@ -133,7 +193,7 @@ function validatePost(post, errors) {
 }
 
 /** The writing a manifest declares, as the registry lists it. */
-const THREAD_KEYS = ['partial', 'window', 'slip'];
+const THREAD_KEYS = ['partial', 'window', 'slip', 'numberAnchors', 'numberFrom'];
 const THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MIN_SIZE = 500;
 const THREAD_WINDOW_MAX_SIZE = exports.THREAD_WINDOW_MAX_SIZE = 20000;
 const THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_STEP = 100;
@@ -170,6 +230,8 @@ function validateThread(thread, errors) {
   for (const k of Object.keys(t)) if (!THREAD_KEYS.includes(k)) errors.push(`siki.thread.${k} is not supported`);
   if (t.partial !== undefined && typeof t.partial !== 'boolean') errors.push('siki.thread.partial must be true or false');
   if (t.slip !== undefined && typeof t.slip !== 'boolean') errors.push('siki.thread.slip must be true or false');
+  if (t.numberAnchors !== undefined && typeof t.numberAnchors !== 'boolean') errors.push('siki.thread.numberAnchors must be true or false');
+  if (t.numberFrom !== undefined && t.numberFrom !== 0 && t.numberFrom !== 1) errors.push('siki.thread.numberFrom must be 0 or 1');
   let window;
   if (t.window !== undefined) {
     window = validateThreadWindow(t.window, errors);
@@ -181,6 +243,8 @@ function validateThread(thread, errors) {
     if (window) result.window = window;
   }
   if (t.slip === true) result.slip = true;
+  if (t.numberAnchors === false) result.numberAnchors = false;
+  if (t.numberFrom === 0) result.numberFrom = 0;
   return Object.keys(result).length ? result : undefined;
 }
 function postSummary(post) {

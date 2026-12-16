@@ -424,6 +424,32 @@
           "published": "2026-12-16"
         }
       ]
+    },
+    {
+      "id": "2chan",
+      "title": "ふたば☆ちゃんねる",
+      "description": "ふたば☆ちゃんねるの板のカタログとスレッドを閲覧し、レス・スレッドの作成（画像、お絵描き、削除キー）、そうだね、レスの削除と削除依頼をする",
+      "domains": [
+        "2chan.net"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-2chan",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread",
+        "files",
+        "votes",
+        "actions"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-2chan/releases/download/v1.0.0/2chan-1.0.0.siki-site.zip",
+          "sha256": "57ce239181b87e389b5d78bbd6b65a74cc1169a36a51ed07ea87ed1d35404ed8",
+          "published": "2026-12-17"
+        }
+      ]
     }
   ]
 }

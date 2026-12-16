@@ -231,12 +231,13 @@ async function runVote(plugin, ref, kind, ctx, shown = 0) {
 
 /**
  * Runs post.runAction; `message` is what Siki would show (`done` when the plugin gives
- * none) and `reload` whether it would re-read the thread.
+ * none) and `reload` whether it would re-read the thread. `input` is what the action's
+ * declaration has Siki pass (the delete password).
  */
-async function runAction(plugin, action, ref, ctx, done = '完了しました') {
+async function runAction(plugin, action, ref, ctx, done = '完了しました', input = {}) {
   if (!plugin.post?.runAction) throw new Error('the plugin has no post.runAction');
   const warnings = [];
-  const result = (0, _post.checkActionResult)(await plugin.post.runAction(action, ref, ctx), done, warnings);
+  const result = (0, _post.checkActionResult)(await plugin.post.runAction(action, ref, ctx, input), done, warnings);
   return {
     ...result,
     warnings

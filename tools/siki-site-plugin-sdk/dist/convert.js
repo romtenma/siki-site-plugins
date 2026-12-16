@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.THREAD_COLUMNS = exports.SUBJECT_COLUMNS = void 0;
+exports.THREAD_COLUMNS = exports.SUBJECT_COLUMNS = exports.POST_ANCHOR_CLASS = void 0;
 exports.checkArchivePage = checkArchivePage;
 exports.checkRef = checkRef;
 exports.escapeField = escapeField;
@@ -16,6 +16,7 @@ exports.isShownHost = isShownHost;
 exports.threadTotal = threadTotal;
 exports.toDatText = toDatText;
 exports.toSubjectText = toSubjectText;
+var _anchor = require("./anchor");
 // Pure conversion from plugin results to the dat / subject.txt lines Siki parses.
 // Siki and the SDK test helpers share this module. See docs/Site_Plugin_V1_Plan.md §6.
 
@@ -128,7 +129,23 @@ function formatDateText(ms) {
  * Columns of a dat line, in order; the adapter's dsv_thread_header matches it. The
  * columns after title are optional; Siki ignores an empty timestamp column.
  */
-const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host'];
+const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host', 'sub', 'del'];
+
+/** host, sub and del: written only when one of them is set. */
+const THREAD_TAIL_COLUMNS = 3;
+
+/**
+ * The marker the adapter's anchor_seq reads: postAnchor marks become this, so ThreadBase
+ * records the reply (anchor_an) as it does for built-in sites' anchors.
+ */
+const POST_ANCHOR_CLASS = exports.POST_ANCHOR_CLASS = 'class="res-anc" data-ref="siki"';
+function anchorsOf(body, num) {
+  return body.replace(_anchor.POST_ANCHOR_RE, (_all, n, html) => {
+    const target = parseInt(n, 10);
+    const text = html.replace(/<[^>]*>/g, '');
+    return target >= 1 && target < num ? `<anchor ${POST_ANCHOR_CLASS} data-anc="${target - 1}">${text}</anchor>` : text;
+  });
+}
 
 /** True when a post's host names a machine (a host name or an IP address), so the thread shows posters' hosts. */
 function isShownHost(host) {
@@ -139,7 +156,7 @@ function datLine(post, title, warnings) {
   const postedAt = typeof post.postedAt === 'number' && Number.isFinite(post.postedAt) ? post.postedAt : undefined;
   const date = post.dateText ?? (postedAt !== undefined ? formatDateText(postedAt) : '');
   const dateid = post.id && !post.deleted ? `${date} ID:${post.id}`.trim() : date;
-  const fields = [post.num, escapeField(post.name), escapeField(post.mail), escapeField(dateid), escapeField(post.body), post.num === 1 ? escapeText(title ?? '') : ''];
+  const fields = [post.num, escapeField(post.name), escapeField(post.mail), escapeField(dateid), escapeField(anchorsOf(String(post.body ?? ''), post.num)), post.num === 1 ? escapeText(title ?? '') : ''];
   let postId;
   if (post.postId !== undefined) {
     if (isSafePostId(post.postId)) postId = post.postId;else warnings.push(`post ${post.num}: invalid postId ${JSON.stringify(post.postId)}`);
@@ -151,9 +168,12 @@ function datLine(post, title, warnings) {
   if (postId !== undefined || votes) fields.push(postId ?? '');
   if (votes) fields.push(up ?? '', down ?? '');
   const host = typeof post.host === 'string' ? escapeText(post.host).trim() : '';
-  if (host) {
-    while (fields.length < THREAD_COLUMNS.length - 1) fields.push('');
-    fields.push(host);
+  const subject = typeof post.subject === 'string' ? escapeText(post.subject).trim() : '';
+  const tail = [host, subject, post.isolated === true ? 'del' : ''];
+  while (tail.length && !tail[tail.length - 1]) tail.pop();
+  if (tail.length) {
+    while (fields.length < THREAD_COLUMNS.length - THREAD_TAIL_COLUMNS) fields.push('');
+    fields.push(...tail);
   }
   return fields.join('<>');
 }
