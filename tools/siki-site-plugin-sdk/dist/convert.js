@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.THREAD_COLUMNS = exports.SUBJECT_COLUMNS = void 0;
+exports.checkArchivePage = checkArchivePage;
 exports.checkRef = checkRef;
 exports.escapeField = escapeField;
 exports.formatDateText = formatDateText;
@@ -11,6 +12,7 @@ exports.hostMatchesDomains = hostMatchesDomains;
 exports.isSafeKey = isSafeKey;
 exports.isSafePostId = isSafePostId;
 exports.isSafeThreadKey = isSafeThreadKey;
+exports.isShownHost = isShownHost;
 exports.threadTotal = threadTotal;
 exports.toDatText = toDatText;
 exports.toSubjectText = toSubjectText;
@@ -124,9 +126,14 @@ function formatDateText(ms) {
 
 /**
  * Columns of a dat line, in order; the adapter's dsv_thread_header matches it. The
- * timestamp and seq columns are optional; Siki ignores an empty timestamp column.
+ * columns after title are optional; Siki ignores an empty timestamp column.
  */
-const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad'];
+const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host'];
+
+/** True when a post's host names a machine (a host name or an IP address), so the thread shows posters' hosts. */
+function isShownHost(host) {
+  return typeof host === 'string' && /[.:]/.test(host);
+}
 const voteCount = n => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : undefined;
 function datLine(post, title, warnings) {
   const postedAt = typeof post.postedAt === 'number' && Number.isFinite(post.postedAt) ? post.postedAt : undefined;
@@ -143,6 +150,11 @@ function datLine(post, title, warnings) {
   if (postedAt !== undefined || postId !== undefined || votes) fields.push(postedAt ?? '');
   if (postId !== undefined || votes) fields.push(postId ?? '');
   if (votes) fields.push(up ?? '', down ?? '');
+  const host = typeof post.host === 'string' ? escapeText(post.host).trim() : '';
+  if (host) {
+    while (fields.length < THREAD_COLUMNS.length - 1) fields.push('');
+    fields.push(host);
+  }
   return fields.join('<>');
 }
 
@@ -202,4 +214,58 @@ function threadTotal(page, warnings = []) {
   }
   if (total < highest) warnings.push(`total ${total} is less than post ${highest}`);
   return Math.max(total, highest) || undefined;
+}
+const isPageNumber = n => Number.isInteger(n) && n >= 0;
+
+/**
+ * A getArchive result as Siki uses it: unusable ranges and threads are dropped with a
+ * warning, and the page defaults to the one asked for.
+ */
+function checkArchivePage(value, requested) {
+  const warnings = [];
+  if (!value || typeof value !== 'object') return {
+    page: requested,
+    ranges: [],
+    threads: [],
+    warnings: ['getArchive did not return an object']
+  };
+  let page = requested;
+  if (value.page !== undefined) {
+    if (isPageNumber(value.page)) page = value.page;else warnings.push(`invalid page ${JSON.stringify(value.page)}`);
+  }
+  const ranges = [];
+  const seen = new Set();
+  if (!Array.isArray(value.ranges)) warnings.push('ranges is not an array');else value.ranges.forEach((r, i) => {
+    const label = typeof r?.label === 'string' ? r.label.replace(/[\r\n]+/g, ' ').trim() : '';
+    if (!isPageNumber(r?.page)) return warnings.push(`range ${i}: invalid page ${JSON.stringify(r?.page)}`);
+    if (!label || label.length > 100) return warnings.push(`range ${i}: label must be 1 to 100 characters`);
+    if (seen.has(r.page)) return warnings.push(`range ${i}: duplicate page ${r.page}`);
+    seen.add(r.page);
+    ranges.push({
+      page: r.page,
+      label
+    });
+  });
+  if (ranges.length && !seen.has(page)) warnings.push(`page ${page} is not one of the ranges`);
+  const threads = [];
+  if (!Array.isArray(value.threads)) warnings.push('threads is not an array');else value.threads.forEach((row, i) => {
+    if (!isSafeThreadKey(row?.threadkey)) return warnings.push(`thread ${i}: invalid threadkey ${JSON.stringify(row?.threadkey)}`);
+    if (typeof row.title !== 'string' || !row.title.trim()) return warnings.push(`thread ${i}: empty title`);
+    const url = httpUrl(row.url);
+    if (row.url !== undefined && !url) warnings.push(`thread ${i}: url is not an http(s) URL`);
+    threads.push({
+      threadkey: row.threadkey,
+      title: row.title.replace(/[\r\n]+/g, ' ').trim(),
+      resCount: Number.isInteger(row.resCount) && row.resCount >= 0 ? row.resCount : 0,
+      ...(url ? {
+        url
+      } : {})
+    });
+  });
+  return {
+    page,
+    ranges,
+    threads,
+    warnings
+  };
 }

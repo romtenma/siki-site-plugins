@@ -25,6 +25,10 @@ const SITE_PLUGIN_API_LEVEL = exports.SITE_PLUGIN_API_LEVEL = 1;
 
 /** Post numbers from..to, 1-based and inclusive. */
 
+/** A page of a board's past-log listing the reader can pick, such as a year. */
+
+/** One page of a board's past-log listing (getArchive). */
+
 /** What a plugin can write, declared in package.json as siki.post. */
 
 /** The images the post form accepts. Siki checks a file against these before posting. */
