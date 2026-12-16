@@ -377,6 +377,28 @@
           "published": "2026-12-15"
         }
       ]
+    },
+    {
+      "id": "machi",
+      "title": "まちBBS",
+      "description": "まちBBSの各地域の板とスレッド、過去ログ倉庫を閲覧し、スレッドにレスを書き込む",
+      "domains": [
+        "machi.to"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-machi",
+      "author": "romtenma",
+      "post": [
+        "reply"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-machi/releases/download/v1.0.0/machi-1.0.0.siki-site.zip",
+          "sha256": "f6ce82bd1167784aa2a34f42f7d0a0fa53bbde411572f4f94b1ed8d362a5a64f",
+          "published": "2026-12-16"
+        }
+      ]
     }
   ]
 }

@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.createTestContext = createTestContext;
 exports.readManifest = readManifest;
 exports.runAction = runAction;
+exports.runArchive = runArchive;
 exports.runCreateThread = runCreateThread;
 exports.runReply = runReply;
 exports.runResolveUrl = runResolveUrl;
@@ -174,6 +175,19 @@ async function runThread(plugin, ref, ctx, opts = {}) {
   return {
     page,
     ...(0, _convert.toDatText)(page)
+  };
+}
+
+/**
+ * Runs getArchive and checks the result as Siki does: `page`, `ranges` and `threads` are
+ * what the past-log warehouse would show, `warnings` what Siki would drop.
+ */
+async function runArchive(plugin, ref, ctx, page = 0) {
+  if (!plugin.getArchive) throw new Error('the plugin has no getArchive');
+  const value = await plugin.getArchive(ref, page, ctx);
+  return {
+    value,
+    ...(0, _convert.checkArchivePage)(value, page)
   };
 }
 const draftOf = d => ({
