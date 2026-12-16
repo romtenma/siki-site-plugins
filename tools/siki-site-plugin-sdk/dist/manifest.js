@@ -133,7 +133,7 @@ function validatePost(post, errors) {
 }
 
 /** The writing a manifest declares, as the registry lists it. */
-const THREAD_KEYS = ['partial', 'window'];
+const THREAD_KEYS = ['partial', 'window', 'slip'];
 const THREAD_WINDOW_MIN_SIZE = exports.THREAD_WINDOW_MIN_SIZE = 500;
 const THREAD_WINDOW_MAX_SIZE = exports.THREAD_WINDOW_MAX_SIZE = 20000;
 const THREAD_WINDOW_MIN_STEP = exports.THREAD_WINDOW_MIN_STEP = 100;
@@ -169,18 +169,19 @@ function validateThread(thread, errors) {
   const t = thread;
   for (const k of Object.keys(t)) if (!THREAD_KEYS.includes(k)) errors.push(`siki.thread.${k} is not supported`);
   if (t.partial !== undefined && typeof t.partial !== 'boolean') errors.push('siki.thread.partial must be true or false');
+  if (t.slip !== undefined && typeof t.slip !== 'boolean') errors.push('siki.thread.slip must be true or false');
   let window;
   if (t.window !== undefined) {
     window = validateThreadWindow(t.window, errors);
     if (!t.partial) errors.push('siki.thread.window needs partial: true');
   }
-  if (!t.partial) return undefined;
-  return window ? {
-    partial: true,
-    window
-  } : {
-    partial: true
-  };
+  const result = {};
+  if (t.partial === true) {
+    result.partial = true;
+    if (window) result.window = window;
+  }
+  if (t.slip === true) result.slip = true;
+  return Object.keys(result).length ? result : undefined;
 }
 function postSummary(post) {
   if (!post) return [];
