@@ -328,6 +328,7 @@ function validateManifest(pkg, reservedIds = [], levels = MANIFEST_KEY_LEVELS) {
   const post = validatePost(s.post, errors);
   const thread = validateThread(s.thread, errors);
   const login = validateLogin(s.login, Array.isArray(s.domains) ? s.domains.filter(d => typeof d === 'string') : [], errors);
+  if (s.http2 !== undefined && typeof s.http2 !== 'boolean') errors.push('siki.http2 must be true or false');
   if (!isText(p.version) || !SEMVER_RE.test(p.version)) errors.push('version must be semver');
   const main = p.main ?? 'index.js';
   if (!isText(main) || /^(?:[\\/]|[A-Za-z]:)/.test(main) || main.split(/[\\/]/).includes('..')) {
@@ -351,6 +352,7 @@ function validateManifest(pkg, reservedIds = [], levels = MANIFEST_KEY_LEVELS) {
   if (login) manifest.login = login;
   if (post) manifest.post = post;
   if (thread) manifest.thread = thread;
+  if (s.http2 === false) manifest.http2 = false;
   return {
     errors,
     manifest
