@@ -543,6 +543,29 @@
           "published": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "eddi",
+      "title": "エッヂ (bbs.eddibb.cc)",
+      "description": "bbs.eddibb.cc の板とスレッドを閲覧し、レスとスレッドを書き込む",
+      "domains": [
+        "eddibb.cc"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-eddi",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-eddi/releases/download/v1.0.0/eddi-1.0.0.siki-site.zip",
+          "sha256": "2620dd902915fb8d63e8f12048e8f8dfb218e55a435c046d23671969e18cd15e",
+          "published": "2026-12-17"
+        }
+      ]
     }
   ]
 }
