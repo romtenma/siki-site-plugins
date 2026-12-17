@@ -496,6 +496,30 @@
           "published": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "kenmo_org",
+      "title": "オルグ (kenmo.org, 00c.org)",
+      "description": "kenmo.org と 00c.org の板とスレッド、過去ログ倉庫を閲覧し、レスとスレッドを書き込む",
+      "domains": [
+        "kenmo.org",
+        "00c.org"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-kenmo_org",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-kenmo_org/releases/download/v1.0.0/kenmo_org-1.0.0.siki-site.zip",
+          "sha256": "b87d855b1818626421239eea1a3e719e12fead4a0e4ee4ce8f8fe623409e2224",
+          "published": "2026-12-17"
+        }
+      ]
     }
   ]
 }
