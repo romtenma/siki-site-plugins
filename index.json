@@ -520,6 +520,29 @@
           "published": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "punipuni",
+      "title": "ぷにぷに (bbs.punipuni.eu)",
+      "description": "bbs.punipuni.eu の板とスレッド、ぷにぷに板の過去ログ倉庫を閲覧し、レスとスレッドを書き込む",
+      "domains": [
+        "punipuni.eu"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-punipuni",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-punipuni/releases/download/v1.0.0/punipuni-1.0.0.siki-site.zip",
+          "sha256": "d82d0a88518eb281bcf74d5ff66eeb1c0012b1ca485bba4e7abe8fc0746a272a",
+          "published": "2026-12-17"
+        }
+      ]
     }
   ]
 }

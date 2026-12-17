@@ -3,7 +3,7 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.THREAD_COLUMNS = exports.SUBJECT_COLUMNS = exports.POST_ANCHOR_CLASS = void 0;
+exports.THREAD_COLUMNS = exports.SUBJECT_COLUMNS = exports.POST_ANCHOR_CLASS = exports.NONAME_MAX = exports.CURSOR_MAX = void 0;
 exports.checkArchivePage = checkArchivePage;
 exports.checkRef = checkRef;
 exports.escapeField = escapeField;
@@ -13,6 +13,8 @@ exports.isSafeKey = isSafeKey;
 exports.isSafePostId = isSafePostId;
 exports.isSafeThreadKey = isSafeThreadKey;
 exports.isShownHost = isShownHost;
+exports.threadCursor = threadCursor;
+exports.threadNoname = threadNoname;
 exports.threadTotal = threadTotal;
 exports.toDatText = toDatText;
 exports.toSubjectText = toSubjectText;
@@ -129,10 +131,10 @@ function formatDateText(ms) {
  * Columns of a dat line, in order; the adapter's dsv_thread_header matches it. The
  * columns after title are optional; Siki ignores an empty timestamp column.
  */
-const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host', 'sub', 'del', 'lname', 'lvl'];
+const THREAD_COLUMNS = exports.THREAD_COLUMNS = ['num', 'namew', 'mail', 'dateid', 'body', 'title', 'timestamp', 'seq', 'good', 'bad', 'host', 'sub', 'del', 'lname', 'lvl', 'publisher'];
 
-/** host, sub, del, lname and lvl: written only when one of them is set. */
-const THREAD_TAIL_COLUMNS = 5;
+/** host, sub, del, lname, lvl and publisher: written only when one of them is set. */
+const THREAD_TAIL_COLUMNS = 6;
 
 /**
  * The marker the adapter's anchor_seq reads: postAnchor marks become this, so ThreadBase
@@ -167,7 +169,7 @@ function levelColumns(post, warnings) {
   warnings.push(`post ${post.num}: level.value must be a whole number from 0`);
   return [label, ''];
 }
-function datLine(post, title, warnings) {
+function datLine(post, title, author, warnings) {
   const postedAt = typeof post.postedAt === 'number' && Number.isFinite(post.postedAt) ? post.postedAt : undefined;
   const date = post.dateText ?? (postedAt !== undefined ? formatDateText(postedAt) : '');
   const dateid = post.id && !post.deleted ? `${date} ID:${post.id}`.trim() : date;
@@ -184,7 +186,8 @@ function datLine(post, title, warnings) {
   if (votes) fields.push(up ?? '', down ?? '');
   const host = typeof post.host === 'string' ? escapeText(post.host).trim() : '';
   const subject = typeof post.subject === 'string' ? escapeText(post.subject).trim() : '';
-  const tail = [host, subject, post.isolated === true ? 'del' : '', ...levelColumns(post, warnings)];
+  const publisher = post.num === 1 && typeof author === 'string' ? escapeText(author).trim() : '';
+  const tail = [host, subject, post.isolated === true ? 'del' : '', ...levelColumns(post, warnings), publisher];
   while (tail.length && tail[tail.length - 1] === '') tail.pop();
   if (tail.length) {
     while (fields.length < THREAD_COLUMNS.length - THREAD_TAIL_COLUMNS) fields.push('');
@@ -223,7 +226,7 @@ function toDatText(page) {
   const lines = [];
   for (let n = first; n <= last; n++) {
     const post = byNum.get(n);
-    lines.push(post ? datLine(post, page.title, warnings) : '');
+    lines.push(post ? datLine(post, page.title, page.author, warnings) : '');
   }
   const prefix = first > 1 ? `%%IDX_OFFSET=${first - 1}%%` : '';
   return {
@@ -249,6 +252,47 @@ function threadTotal(page, warnings = []) {
   }
   if (total < highest) warnings.push(`total ${total} is less than post ${highest}`);
   return Math.max(total, highest) || undefined;
+}
+
+/** ThreadPage.cursor's longest accepted length. */
+const CURSOR_MAX = exports.CURSOR_MAX = 1024;
+
+/**
+ * The cursor Siki keeps from a getThread result: undefined when the result has none (the
+ * stored cursor stays), '' to clear it. An unusable value is dropped with a warning and
+ * clears the stored one, since the plugin meant to replace it.
+ */
+function threadCursor(page, warnings = []) {
+  const cursor = page?.cursor;
+  if (cursor === undefined) return undefined;
+  if (typeof cursor !== 'string' || cursor.length > CURSOR_MAX) {
+    warnings.push(typeof cursor === 'string' ? `cursor is longer than ${CURSOR_MAX} characters` : `invalid cursor ${JSON.stringify(cursor)}`);
+    return '';
+  }
+  return cursor;
+}
+
+/** Longest ThreadPage.noname. */
+const NONAME_MAX = exports.NONAME_MAX = 100;
+
+/**
+ * ThreadPage.noname as Siki keeps it with the thread: undefined when absent (the stored
+ * name stays), '' to clear it, else the name on one line. An unusable value is dropped
+ * with a warning and the stored name stays.
+ */
+function threadNoname(page, warnings = []) {
+  const noname = page?.noname;
+  if (noname === undefined) return undefined;
+  if (typeof noname !== 'string') {
+    warnings.push(`invalid noname ${JSON.stringify(noname)}`);
+    return undefined;
+  }
+  const name = noname.replace(/[\r\n]+/g, ' ').trim();
+  if (name.length > NONAME_MAX) {
+    warnings.push(`noname is longer than ${NONAME_MAX} characters`);
+    return undefined;
+  }
+  return name;
 }
 const isPageNumber = n => Number.isInteger(n) && n >= 0;
 
