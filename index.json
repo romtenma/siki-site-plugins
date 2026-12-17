@@ -473,6 +473,29 @@
           "published": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "jpnkn",
+      "title": "BBS.JPNKN.COM",
+      "description": "BBS.JPNKN.COM の板とスレッド、過去ログ倉庫を閲覧し、レスとスレッドを書き込む",
+      "domains": [
+        "jpnkn.com"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-jpnkn",
+      "author": "romtenma",
+      "post": [
+        "reply",
+        "createThread"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-jpnkn/releases/download/v1.0.0/jpnkn-1.0.0.siki-site.zip",
+          "sha256": "32188d504ce7602bb3aaf5873b73e2cef873fbd815b3156bdf6367b62d3f6321",
+          "published": "2026-12-17"
+        }
+      ]
     }
   ]
 }
