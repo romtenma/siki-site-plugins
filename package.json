@@ -8,6 +8,6 @@
     "verify": "siki-site registry index.json --verify"
   },
   "devDependencies": {
-    "siki-site-plugin-sdk": "file:./tools/siki-site-plugin-sdk"
+    "@romtenma/siki-site-plugin-sdk": "^1.1.0"
   }
 }

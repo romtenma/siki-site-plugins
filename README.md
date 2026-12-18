@@ -67,4 +67,4 @@ GitHub Actions（`.github/workflows/check.yml`）は、main への push と pull
 
 ## SDK について
 
-`siki-site` コマンドは `siki-site-plugin-sdk` に入っています。SDK はまだ npm に公開していないため、ビルド済みの SDK を `tools/siki-site-plugin-sdk/` に置き、`file:./tools/siki-site-plugin-sdk` で参照しています。SDK を更新したときは、Siki のリポジトリで `npm run sdk:build` を実行し、`sdk/site-plugin` の `bin/` と `dist/` をここに写してください。SDK を npm に公開したら、この参照を npm の版に置き換えます。
+`siki-site` コマンドは npm の [`@romtenma/siki-site-plugin-sdk`](https://www.npmjs.com/package/@romtenma/siki-site-plugin-sdk) に入っています。検査は、この SDK が知っている項目と値だけを認めます。新しい Siki で足された項目（`post` の要約の値や manifest の項目など）を使うプラグインを載せるときは、先に `package.json` の SDK の版を、その項目に対応した版に上げてください。
