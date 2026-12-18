@@ -255,6 +255,13 @@
           "url": "https://github.com/sikiapp/siki-site-bakusai/releases/download/v1.1.1/bakusai-1.1.1.siki-site.zip",
           "sha256": "a763026a35fdf5a39de443d0d295d9a281533667138c663ddd4f8afe70d33e0d",
           "published": "2026-12-15"
+        },
+        {
+          "version": "1.2.0",
+          "apiVersion": 1,
+          "url": "https://github.com/sikiapp/siki-site-bakusai/releases/download/v1.2.0/bakusai-1.2.0.siki-site.zip",
+          "sha256": "a500633645509c1b568ab049a42c29b82875832414776c2b7c9f6767fc833fe4",
+          "published": "2026-12-18"
         }
       ]
     },
