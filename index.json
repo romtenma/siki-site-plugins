@@ -6,13 +6,13 @@
       "title": "2.5ちゃんねる",
       "description": "25ch.jp（Muse専用匿名掲示板）を閲覧する",
       "domains": ["25ch.jp"],
-      "repository": "https://github.com/romtenma/siki-site-25ch",
+      "repository": "https://github.com/sikiapp/siki-site-25ch",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-25ch/releases/download/v1.0.0/25ch-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-25ch/releases/download/v1.0.0/25ch-1.0.0.siki-site.zip",
           "sha256": "c9fb71a67061c9a54cb7c1b7771a25996b0e367ac4856af03c518bf9780cd744",
           "published": "2026-12-12"
         }
@@ -23,13 +23,13 @@
       "title": "GitHub Issues",
       "description": "GitHub のリポジトリの Issue を閲覧する",
       "domains": ["github.com"],
-      "repository": "https://github.com/romtenma/siki-site-github",
+      "repository": "https://github.com/sikiapp/siki-site-github",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-github/releases/download/v1.0.0/github-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-github/releases/download/v1.0.0/github-1.0.0.siki-site.zip",
           "sha256": "21d57374332607662ff53aa5accf94e5af930c02ed9a9a37e768beafedc12e46",
           "published": "2026-12-12"
         }
@@ -40,13 +40,13 @@
       "title": "Talk",
       "description": "Talk（talk.jp）の掲示板を閲覧する",
       "domains": ["talk.jp", "classic.talk-platform.com"],
-      "repository": "https://github.com/romtenma/siki-site-talk",
+      "repository": "https://github.com/sikiapp/siki-site-talk",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-talk/releases/download/v1.0.0/talk-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-talk/releases/download/v1.0.0/talk-1.0.0.siki-site.zip",
           "sha256": "f873a3dc6af3061be92a5f066d51daa3bef9c426e7cf1cbbc139c06015e8b082",
           "published": "2026-12-12"
         }
@@ -57,13 +57,13 @@
       "title": "薄荷飴",
       "description": "5ch の BE ユーザーのスレ立て履歴（薄荷飴）をスレッド一覧として表示する",
       "domains": ["ame.hacca.jp"],
-      "repository": "https://github.com/romtenma/siki-site-hacca",
+      "repository": "https://github.com/sikiapp/siki-site-hacca",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-hacca/releases/download/v1.0.0/hacca-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-hacca/releases/download/v1.0.0/hacca-1.0.0.siki-site.zip",
           "sha256": "d82e79f90afabbda1d31390b8cc5f4ad5faf18072b67a47b51ba728916ca4881",
           "published": "2026-12-12"
         }
@@ -74,13 +74,13 @@
       "title": "5chスレタイ検索",
       "description": "5chスレタイ検索（ff5ch）の検索結果をスレッド一覧として表示する",
       "domains": ["ff5ch.syoboi.jp"],
-      "repository": "https://github.com/romtenma/siki-site-ff5ch",
+      "repository": "https://github.com/sikiapp/siki-site-ff5ch",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-ff5ch/releases/download/v1.0.0/ff5ch-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-ff5ch/releases/download/v1.0.0/ff5ch-1.0.0.siki-site.zip",
           "sha256": "0acd70de806ffebaa561706ef717be4322f25de4a60108dabec181973bf1bdc8",
           "published": "2026-12-12"
         }
@@ -91,13 +91,13 @@
       "title": "futakuro",
       "description": "futakuro のふたば勢いランキングをスレッド一覧として表示する",
       "domains": ["futapo.futakuro.com"],
-      "repository": "https://github.com/romtenma/siki-site-futakuro",
+      "repository": "https://github.com/sikiapp/siki-site-futakuro",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-futakuro/releases/download/v1.0.0/futakuro-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-futakuro/releases/download/v1.0.0/futakuro-1.0.0.siki-site.zip",
           "sha256": "133732dfb583878d506b3b1bf3b2879b19c873fc26df4c1889865130ed44555e",
           "published": "2026-12-12"
         }
@@ -108,13 +108,13 @@
       "title": "4chan",
       "description": "4chan の板とスレッドを閲覧する",
       "domains": ["4chan.org", "4channel.org"],
-      "repository": "https://github.com/romtenma/siki-site-4chan",
+      "repository": "https://github.com/sikiapp/siki-site-4chan",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-4chan/releases/download/v1.0.0/4chan-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-4chan/releases/download/v1.0.0/4chan-1.0.0.siki-site.zip",
           "sha256": "c7a3b753433d5c13b75a0cb423afbcb7c11cadac1e617c8871ce0f776e9aa91b",
           "published": "2026-12-12"
         }
@@ -126,13 +126,13 @@
       "title": "Hacker News",
       "description": "Hacker News のトップページとスレッド（コメント）を閲覧する",
       "domains": ["ycombinator.com"],
-      "repository": "https://github.com/romtenma/siki-site-hacker_news",
+      "repository": "https://github.com/sikiapp/siki-site-hacker_news",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-hacker_news/releases/download/v1.0.0/hacker_news-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-hacker_news/releases/download/v1.0.0/hacker_news-1.0.0.siki-site.zip",
           "sha256": "c86e2f281957986b37e86b15c028fcc0b51a7f0dfdcd9fc843881045f385c354",
           "published": "2026-12-12"
         }
@@ -143,13 +143,13 @@
       "title": "STEAM Community",
       "description": "Steam コミュニティのディスカッションを閲覧する",
       "domains": ["steamcommunity.com", "store.steampowered.com"],
-      "repository": "https://github.com/romtenma/siki-site-steamcommunity",
+      "repository": "https://github.com/sikiapp/siki-site-steamcommunity",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-steamcommunity/releases/download/v1.0.0/steamcommunity-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-steamcommunity/releases/download/v1.0.0/steamcommunity-1.0.0.siki-site.zip",
           "sha256": "d9b6edae90e465fc5f772f584d0fe035df4b5c7c303b75a697ef9d909249c60d",
           "published": "2026-12-12"
         }
@@ -160,13 +160,13 @@
       "title": "Reddit",
       "description": "Reddit のサブレディットとスレッド（コメント）を閲覧する。Reddit へのログインが必要",
       "domains": ["reddit.com"],
-      "repository": "https://github.com/romtenma/siki-site-reddit",
+      "repository": "https://github.com/sikiapp/siki-site-reddit",
       "author": "romtenma",
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-reddit/releases/download/v1.0.0/reddit-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-reddit/releases/download/v1.0.0/reddit-1.0.0.siki-site.zip",
           "sha256": "830c0fb551c17c1cee91cdab8d260d5c245229935efa657f2734be40e914a40c",
           "published": "2026-12-12"
         }
@@ -177,14 +177,14 @@
       "title": "おっちゃんねる",
       "description": "おっちゃんねるのスレッドを閲覧し、レスとちょべりぐ・ちょべりばを書き込む",
       "domains": ["occhan-nel.com"],
-      "repository": "https://github.com/romtenma/siki-site-occhannel",
+      "repository": "https://github.com/sikiapp/siki-site-occhannel",
       "author": "romtenma",
       "post": ["reply", "votes"],
       "versions": [
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-occhannel/releases/download/v1.0.0/occhannel-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-occhannel/releases/download/v1.0.0/occhannel-1.0.0.siki-site.zip",
           "sha256": "12b0bbf5c01eced0fbd0194b3d18007f2f724a4f1737272bc46ed361e8a7ac4c",
           "published": "2026-12-12"
         }
@@ -197,7 +197,7 @@
       "domains": [
         "hostlove.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-hostlove",
+      "repository": "https://github.com/sikiapp/siki-site-hostlove",
       "author": "romtenma",
       "post": [
         "reply"
@@ -206,7 +206,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-hostlove/releases/download/v1.0.0/hostlove-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-hostlove/releases/download/v1.0.0/hostlove-1.0.0.siki-site.zip",
           "sha256": "dcb9bdcaf5ee2755ac76536c715fa4d1711017681831e8b1f35dd8587b7503f7",
           "published": "2026-12-12"
         }
@@ -219,7 +219,7 @@
       "domains": [
         "pinkdarker.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-pinkdarker",
+      "repository": "https://github.com/sikiapp/siki-site-pinkdarker",
       "author": "romtenma",
       "post": [
         "reply",
@@ -229,7 +229,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-pinkdarker/releases/download/v1.0.0/pinkdarker-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-pinkdarker/releases/download/v1.0.0/pinkdarker-1.0.0.siki-site.zip",
           "sha256": "0f5d11578c7c85653af7e714654e5d25435ed7ced1be550942fcce9f3ace495c",
           "published": "2026-12-12"
         }
@@ -242,7 +242,7 @@
       "domains": [
         "bakusai.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-bakusai",
+      "repository": "https://github.com/sikiapp/siki-site-bakusai",
       "author": "romtenma",
       "post": [
         "reply",
@@ -252,7 +252,7 @@
         {
           "version": "1.1.1",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-bakusai/releases/download/v1.1.1/bakusai-1.1.1.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-bakusai/releases/download/v1.1.1/bakusai-1.1.1.siki-site.zip",
           "sha256": "a763026a35fdf5a39de443d0d295d9a281533667138c663ddd4f8afe70d33e0d",
           "published": "2026-12-15"
         }
@@ -265,7 +265,7 @@
       "domains": [
         "dic.nicovideo.jp"
       ],
-      "repository": "https://github.com/romtenma/siki-site-dic-nicovideo",
+      "repository": "https://github.com/sikiapp/siki-site-dic-nicovideo",
       "author": "romtenma",
       "post": [
         "reply"
@@ -274,7 +274,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-dic-nicovideo/releases/download/v1.0.0/dic-nicovideo-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-dic-nicovideo/releases/download/v1.0.0/dic-nicovideo-1.0.0.siki-site.zip",
           "sha256": "a4b075d938a3bd6a4a042588709b91ab161290dade2870cb7ece64ea50316520",
           "published": "2026-12-13"
         }
@@ -287,7 +287,7 @@
       "domains": [
         "girlschannel.net"
       ],
-      "repository": "https://github.com/romtenma/siki-site-girlschannel",
+      "repository": "https://github.com/sikiapp/siki-site-girlschannel",
       "author": "romtenma",
       "post": [
         "reply",
@@ -299,7 +299,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-girlschannel/releases/download/v1.0.0/girlschannel-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-girlschannel/releases/download/v1.0.0/girlschannel-1.0.0.siki-site.zip",
           "sha256": "3c3ebb5f39989009f36a393c8cd4c4db3cb2d7e948ced2924786d3a78cb03e12",
           "published": "2026-12-13"
         }
@@ -312,7 +312,7 @@
       "domains": [
         "suki-kira.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-suki-kira",
+      "repository": "https://github.com/sikiapp/siki-site-suki-kira",
       "author": "romtenma",
       "post": [
         "reply",
@@ -323,7 +323,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-suki-kira/releases/download/v1.0.0/suki-kira-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-suki-kira/releases/download/v1.0.0/suki-kira-1.0.0.siki-site.zip",
           "sha256": "1c2f164acd92a543e6642799114220f8d04168d019f05aea5312eec29e536846",
           "published": "2026-12-14"
         }
@@ -336,7 +336,7 @@
       "domains": [
         "bbs.animanch.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-animanch",
+      "repository": "https://github.com/sikiapp/siki-site-animanch",
       "author": "romtenma",
       "post": [
         "reply",
@@ -348,7 +348,7 @@
         {
           "version": "1.0.1",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-animanch/releases/download/v1.0.1/animanch-1.0.1.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-animanch/releases/download/v1.0.1/animanch-1.0.1.siki-site.zip",
           "sha256": "2650ab9d54f2a4dee4bb30106b176cb70f32618ec9fe5bf47420da4c2b44dc19",
           "published": "2026-12-15"
         }
@@ -361,7 +361,7 @@
       "domains": [
         "meiwasuisan.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-meiwasuisan",
+      "repository": "https://github.com/sikiapp/siki-site-meiwasuisan",
       "author": "romtenma",
       "post": [
         "reply",
@@ -372,7 +372,7 @@
         {
           "version": "1.0.1",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-meiwasuisan/releases/download/v1.0.1/meiwasuisan-1.0.1.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-meiwasuisan/releases/download/v1.0.1/meiwasuisan-1.0.1.siki-site.zip",
           "sha256": "a6f36855fed7bbfca5bf591db50baf05cd442e380edb6a90ad2045e6e5bc3953",
           "published": "2026-12-15"
         }
@@ -385,7 +385,7 @@
       "domains": [
         "machi.to"
       ],
-      "repository": "https://github.com/romtenma/siki-site-machi",
+      "repository": "https://github.com/sikiapp/siki-site-machi",
       "author": "romtenma",
       "post": [
         "reply"
@@ -394,7 +394,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-machi/releases/download/v1.0.0/machi-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-machi/releases/download/v1.0.0/machi-1.0.0.siki-site.zip",
           "sha256": "f6ce82bd1167784aa2a34f42f7d0a0fa53bbde411572f4f94b1ed8d362a5a64f",
           "published": "2026-12-16"
         }
@@ -409,7 +409,7 @@
         "jbbs.shitaraba.com",
         "jbbs.livedoor.jp"
       ],
-      "repository": "https://github.com/romtenma/siki-site-shitaraba",
+      "repository": "https://github.com/sikiapp/siki-site-shitaraba",
       "author": "romtenma",
       "post": [
         "reply",
@@ -419,7 +419,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-shitaraba/releases/download/v1.0.0/shitaraba-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-shitaraba/releases/download/v1.0.0/shitaraba-1.0.0.siki-site.zip",
           "sha256": "6507c10be8389da915d8047e65fd9c4fccd51b412d45fe256d581bc206284b99",
           "published": "2026-12-16"
         }
@@ -432,7 +432,7 @@
       "domains": [
         "2chan.net"
       ],
-      "repository": "https://github.com/romtenma/siki-site-2chan",
+      "repository": "https://github.com/sikiapp/siki-site-2chan",
       "author": "romtenma",
       "post": [
         "reply",
@@ -445,7 +445,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-2chan/releases/download/v1.0.0/2chan-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-2chan/releases/download/v1.0.0/2chan-1.0.0.siki-site.zip",
           "sha256": "57ce239181b87e389b5d78bbd6b65a74cc1169a36a51ed07ea87ed1d35404ed8",
           "published": "2026-12-17"
         }
@@ -458,7 +458,7 @@
       "domains": [
         "open2ch.net"
       ],
-      "repository": "https://github.com/romtenma/siki-site-open2ch",
+      "repository": "https://github.com/sikiapp/siki-site-open2ch",
       "author": "romtenma",
       "post": [
         "reply",
@@ -468,7 +468,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-open2ch/releases/download/v1.0.0/open2ch-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-open2ch/releases/download/v1.0.0/open2ch-1.0.0.siki-site.zip",
           "sha256": "2e32b2a20fe0de00c1d4038b0a5f70fbb833a5b3665f7010c169bb7b7c53397d",
           "published": "2026-12-17"
         }
@@ -481,7 +481,7 @@
       "domains": [
         "jpnkn.com"
       ],
-      "repository": "https://github.com/romtenma/siki-site-jpnkn",
+      "repository": "https://github.com/sikiapp/siki-site-jpnkn",
       "author": "romtenma",
       "post": [
         "reply",
@@ -491,7 +491,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-jpnkn/releases/download/v1.0.0/jpnkn-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-jpnkn/releases/download/v1.0.0/jpnkn-1.0.0.siki-site.zip",
           "sha256": "32188d504ce7602bb3aaf5873b73e2cef873fbd815b3156bdf6367b62d3f6321",
           "published": "2026-12-17"
         }
@@ -505,7 +505,7 @@
         "kenmo.org",
         "00c.org"
       ],
-      "repository": "https://github.com/romtenma/siki-site-kenmo_org",
+      "repository": "https://github.com/sikiapp/siki-site-kenmo_org",
       "author": "romtenma",
       "post": [
         "reply",
@@ -515,7 +515,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-kenmo_org/releases/download/v1.0.0/kenmo_org-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-kenmo_org/releases/download/v1.0.0/kenmo_org-1.0.0.siki-site.zip",
           "sha256": "b87d855b1818626421239eea1a3e719e12fead4a0e4ee4ce8f8fe623409e2224",
           "published": "2026-12-17"
         }
@@ -528,7 +528,7 @@
       "domains": [
         "punipuni.eu"
       ],
-      "repository": "https://github.com/romtenma/siki-site-punipuni",
+      "repository": "https://github.com/sikiapp/siki-site-punipuni",
       "author": "romtenma",
       "post": [
         "reply",
@@ -538,7 +538,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-punipuni/releases/download/v1.0.0/punipuni-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-punipuni/releases/download/v1.0.0/punipuni-1.0.0.siki-site.zip",
           "sha256": "d82d0a88518eb281bcf74d5ff66eeb1c0012b1ca485bba4e7abe8fc0746a272a",
           "published": "2026-12-17"
         }
@@ -551,7 +551,7 @@
       "domains": [
         "eddibb.cc"
       ],
-      "repository": "https://github.com/romtenma/siki-site-eddi",
+      "repository": "https://github.com/sikiapp/siki-site-eddi",
       "author": "romtenma",
       "post": [
         "reply",
@@ -561,7 +561,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-eddi/releases/download/v1.0.0/eddi-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-eddi/releases/download/v1.0.0/eddi-1.0.0.siki-site.zip",
           "sha256": "5cd14ec2fb26c12cd59f1de7e881bcc30dba76ef547c66a1a43c4f426aa432ee",
           "published": "2026-12-17"
         }
@@ -574,7 +574,7 @@
       "domains": [
         "2ch2.net"
       ],
-      "repository": "https://github.com/romtenma/siki-site-2ch2",
+      "repository": "https://github.com/sikiapp/siki-site-2ch2",
       "author": "romtenma",
       "post": [
         "reply"
@@ -583,7 +583,7 @@
         {
           "version": "1.0.0",
           "apiVersion": 1,
-          "url": "https://github.com/romtenma/siki-site-2ch2/releases/download/v1.0.0/2ch2-1.0.0.siki-site.zip",
+          "url": "https://github.com/sikiapp/siki-site-2ch2/releases/download/v1.0.0/2ch2-1.0.0.siki-site.zip",
           "sha256": "d3bc7810eb64e390ee8e2e66c0a756e1bee95eb4ca22fcc1c19dae59c943ec64",
           "published": "2026-12-18"
         }
