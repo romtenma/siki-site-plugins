@@ -566,6 +566,28 @@
           "published": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "2ch2",
+      "title": "たぬき掲示板 (2ch2.net)",
+      "description": "b.2ch2.net、v.2ch2.net、o.2ch2.net の板とスレッドを閲覧し、レスを書き込む",
+      "domains": [
+        "2ch2.net"
+      ],
+      "repository": "https://github.com/romtenma/siki-site-2ch2",
+      "author": "romtenma",
+      "post": [
+        "reply"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "apiVersion": 1,
+          "url": "https://github.com/romtenma/siki-site-2ch2/releases/download/v1.0.0/2ch2-1.0.0.siki-site.zip",
+          "sha256": "d3bc7810eb64e390ee8e2e66c0a756e1bee95eb4ca22fcc1c19dae59c943ec64",
+          "published": "2026-12-18"
+        }
+      ]
     }
   ]
 }
